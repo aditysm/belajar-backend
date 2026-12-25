@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Engineering Roadmap Interaktif — Project-Based (S1 TI)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .code-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .task-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-bold shadow-md text-xs code-font">
+            API
+          </div>
+          <div>
+            <h1 class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white">Backend Roadmap Interaktif</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Project: TaskFlow API • Node.js + TypeScript + PostgreSQL</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Search -->
+      <div class="flex-1 max-w-md hidden sm:block">
+        <div class="relative">
+          <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Cari materi, checklist, atau konsep..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Quick Controls -->
+      <div class="flex items-center gap-2">
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800">
+          <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300" id="header-progress-text">0% Selesai</span>
+        </div>
+        <button onclick="toggleFocusMode()" title="Fokus" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium flex items-center gap-1.5">
+          <span>📖</span><span class="hidden md:inline">Fokus</span>
+        </button>
+        <button onclick="resetAllProgress()" title="Reset Checklist" class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-xs font-medium">
+          <span>↺</span>
+        </button>
+        <button onclick="toggleDarkMode()" title="Mode Gelap/Terang" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Dropdown -->
+  <div id="search-results-box" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-h-96 overflow-y-auto p-4 no-print">
+    <div class="flex justify-between items-center pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Hasil Pencarian</span>
+      <button onclick="closeSearch()" class="text-xs text-rose-600 font-semibold hover:underline">Tutup</button>
+    </div>
+    <div id="search-results-list" class="space-y-2"></div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="max-w-7xl mx-auto flex relative">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 lg:bg-transparent fixed lg:sticky top-16 left-0 h-[calc(100vh-4rem)] overflow-y-auto z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 p-4 no-print">
+      <div class="space-y-5">
+        <!-- Global Progress Card -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-md space-y-2">
+          <div class="flex justify-between items-center text-xs font-semibold">
+            <span>Progres Keseluruhan</span>
+            <span id="sidebar-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-white/25 rounded-full overflow-hidden">
+            <div id="sidebar-progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-blue-100" id="sidebar-progress-count">0 dari 20 tugas selesai</p>
+        </div>
+
+        <div>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Roadmap Project-Based</p>
+          <nav class="space-y-1">
+            <button onclick="switchTab('fase1')" id="nav-fase1" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition bg-blue-600 text-white shadow-sm">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold">F1</span><span>HTTP, TS &amp; REST CRUD</span></span>
+              <span id="badge-fase1" class="text-[10px] opacity-80">0/4</span>
+            </button>
+            <button onclick="switchTab('fase2')" id="nav-fase2" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F2</span><span>Struktur Data &amp; Algo</span></span>
+              <span id="badge-fase2" class="text-[10px] opacity-70">0/4</span>
+            </button>
+            <button onclick="switchTab('fase3')" id="nav-fase3" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F3</span><span>PostgreSQL &amp; ERD</span></span>
+              <span id="badge-fase3" class="text-[10px] opacity-70">0/4</span>
+            </button>
+            <button onclick="switchTab('fase4')" id="nav-fase4" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F4</span><span>Auth JWT &amp; Keamanan</span></span>
+              <span id="badge-fase4" class="text-[10px] opacity-70">0/4</span>
+            </button>
+            <button onclick="switchTab('fase5')" id="nav-fase5" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F5</span><span>Caching, Test &amp; Deploy</span></span>
+              <span id="badge-fase5" class="text-[10px] opacity-70">0/4</span>
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-2">Alat Bantu &amp; Referensi</p>
+          <nav class="space-y-1">
+            <button onclick="switchTab('sim')" id="nav-sim" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 flex items-center justify-center text-xs font-bold">🧪</span>
+              <span>Lab HTTP &amp; Pagination</span>
+            </button>
+            <button onclick="switchTab('ref')" id="nav-ref" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 flex items-center justify-center text-xs font-bold">📚</span>
+              <span>Referensi &amp; Struktur Folder</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+      <div id="phase-container" class="space-y-6"></div>
+
+      <!-- TAB: LAB SIMULASI -->
+      <section id="tab-sim" class="tab-section hidden space-y-6">
+        <div class="rounded-3xl bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-700 text-white p-6 shadow-lg">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">LABORATORIUM INTERAKTIF</span>
+          <h2 class="text-2xl font-extrabold">Simulator Pagination &amp; Offset SQL</h2>
+          <p class="text-purple-100 text-sm mt-1">Pahami rumus `LIMIT` dan `OFFSET` yang selalu dipakai di endpoint list REST API.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Total Data (totalItems)</label>
+              <input type="number" id="sim-total" value="53" min="0" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Halaman Saat Ini (page)</label>
+              <input type="number" id="sim-page" value="2" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Data per Halaman (limit)</label>
+              <input type="number" id="sim-limit" value="10" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+            </div>
+          </div>
+          <pre id="sim-output" class="p-4 rounded-2xl bg-slate-900 text-emerald-300 text-xs code-font overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </section>
+
+      <!-- TAB: REFERENSI -->
+      <section id="tab-ref" class="tab-section hidden space-y-6">
+        <div class="rounded-3xl bg-gradient-to-r from-amber-600 to-orange-600 text-white p-6 shadow-lg">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">ARSITEKTUR &amp; REFERENSI</span>
+          <h2 class="text-2xl font-extrabold">Struktur Folder TaskFlow API &amp; Sumber Belajar</h2>
+          <p class="text-amber-100 text-sm mt-1">Pola Layered Architecture (Routes → Controllers → Services → Repositories) yang rapi dan mudah diuji.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h3 class="font-bold text-base">Struktur Folder Standar</h3>
+            <pre class="p-4 rounded-2xl bg-slate-900 text-cyan-300 text-xs code-font leading-relaxed overflow-x-auto">taskflow-api/
+├── src/
+│   ├── config/        # env &amp; koneksi DB
+│   ├── routes/        # definisi endpoint HTTP
+│   ├── controllers/   # terima req, kirim res
+│   ├── services/      # logika bisnis &amp; algo
+│   ├── repositories/  # query SQL / ORM
+│   ├── middlewares/   # auth JWT, error, log
+│   ├── utils/         # helper hash, pagination
+│   └── app.ts         # entry point Express
+├── package.json
+└── tsconfig.json</pre>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h3 class="font-bold text-base">Referensi Belajar Gratis</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <li><b>Roadmap.sh (Backend):</b> Peta konsep lengkap HTTP, DNS, REST, dan keamanan.</li>
+              <li><b>MDN Web Docs (HTTP):</b> Referensi status code, header, dan metode request.</li>
+              <li><b>PostgreSQL Tutorial (postgresqltutorial.com):</b> Latihan SQL dari `JOIN` hingga `INDEX`.</li>
+              <li><b>TypeScript Handbook:</b> Pendalaman tipe data statis, generic, dan interface.</li>
+              <li><b>Express.js Official Guide:</b> Pemahaman middleware dan error handling.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const roadmapData = [
+      {
+        id: 'fase1',
+        badge: 'FASE 1 • MINGGU 1–2',
+        title: 'Fundamental HTTP, TypeScript & REST CRUD Dasar',
+        desc: 'Membangun fondasi server Express.js dengan TypeScript dan memahami cara kerja Request-Response dari kacamata backend.',
+        gradient: 'from-blue-700 via-blue-600 to-indigo-700',
+        concepts: [
+          'Siklus HTTP: Method (GET, POST, PUT, PATCH, DELETE), Headers, Body, dan Status Code (200, 201, 400, 401, 404, 500).',
+          'Pemisahan tanggung jawab: Routes, Controllers, dan Services.',
+          'Penanganan error terpusat (Global Error Handling Middleware).'
+        ],
+        tasks: [
+          { id: 'f1-t1', text: 'Inisialisasi project Node.js + TypeScript + Express.js + tsx (auto-reload).' },
+          { id: 'f1-t2', text: 'Buat endpoint CRUD /api/tasks menggunakan penyimpanan in-memory (array sementara).' },
+          { id: 'f1-t3', text: 'Tambahkan validasi input body dengan Zod dan response JSON yang konsisten.' },
+          { id: 'f1-t4', text: 'Uji seluruh endpoint menggunakan Postman / Thunder Client / Bruno.' }
+        ]
+      },
+      {
+        id: 'fase2',
+        badge: 'FASE 2 • MINGGU 3–4',
+        title: 'Struktur Data, Kompleksitas & Algoritma di Backend',
+        desc: 'Menghubungkan teori mata kuliah Struktur Data & Algoritma langsung ke fitur nyata TaskFlow API.',
+        gradient: 'from-indigo-700 via-blue-600 to-cyan-600',
+        concepts: [
+          'Hash Map (Map/Object): Mempercepat pencarian tugas berdasarkan ID dari O(n) menjadi O(1).',
+          'Sorting & Filtering: Mengurutkan tugas berdasarkan prioritas/deadline dengan komparator kustom.',
+          'Pagination: Membagi respons data besar agar tidak membebani memori server & jaringan.'
+        ],
+        tasks: [
+          { id: 'f2-t1', text: 'Refactor penyimpanan in-memory dari Array ke Map<string, Task> untuk lookup O(1).' },
+          { id: 'f2-t2', text: 'Implementasikan query parameter ?status=done&priority=high untuk filtering.' },
+          { id: 'f2-t3', text: 'Implementasikan sorting dinamis (?sortBy=deadline&order=asc).' },
+          { id: 'f2-t4', text: 'Tambahkan pagination (?page=1&limit=10) beserta metadata totalPages.' }
+        ]
+      },
+      {
+        id: 'fase3',
+        badge: 'FASE 3 • MINGGU 5–6',
+        title: 'Basis Data Relasional (PostgreSQL) & Perancangan ERD',
+        desc: 'Memindahkan data dari memori sementara ke database permanen menggunakan SQL yang efisien.',
+        gradient: 'from-cyan-700 via-teal-600 to-emerald-600',
+        concepts: [
+          'Relasi 1-to-Many: 1 User memiliki banyak Project, 1 Project memiliki banyak Task.',
+          'SQL Dasar & Menengah: JOIN, GROUP BY, Transaction (ACID).',
+          'B-Tree Index: Mempercepat query WHERE dan ORDER BY pada tabel berukuran besar.'
+        ],
+        tasks: [
+          { id: 'f3-t1', text: 'Rancang ERD tabel users, projects, dan tasks lengkap dengan Primary & Foreign Key.' },
+          { id: 'f3-t2', text: 'Setup PostgreSQL lokal atau cloud (Supabase/Neon) dan hubungkan dengan driver pg / Prisma.' },
+          { id: 'f3-t3', text: 'Ubah layer repository agar seluruh CRUD membaca dan menulis langsung ke PostgreSQL.' },
+          { id: 'f3-t4', text: 'Tambahkan index pada kolom project_id dan status, lalu cek dengan EXPLAIN ANALYZE.' }
+        ]
+      },
+      {
+        id: 'fase4',
+        badge: 'FASE 4 • MINGGU 7–8',
+        title: 'Autentikasi JWT, Hashing & Keamanan API',
+        desc: 'Melindungi endpoint agar setiap pengguna hanya dapat mengakses proyek dan tugas miliknya sendiri.',
+        gradient: 'from-violet-700 via-purple-600 to-indigo-700',
+        concepts: [
+          'Kriptografi praktis: Password Hashing satu arah (bcrypt/argon2) vs Enkripsi.',
+          'Stateless Auth dengan JWT (Header, Payload, Signature).',
+          'Otorisasi & RBAC: Membedakan hak akses owner proyek dan member.'
+        ],
+        tasks: [
+          { id: 'f4-t1', text: 'Buat endpoint POST /api/auth/register dengan password hashing menggunakan bcrypt.' },
+          { id: 'f4-t2', text: 'Buat endpoint POST /api/auth/login yang menerbitkan Access Token JWT.' },
+          { id: 'f4-t3', text: 'Buat middleware verifyToken untuk memproteksi seluruh route /api/tasks.' },
+          { id: 'f4-t4', text: 'Pastikan user A tidak bisa menghapus atau mengubah tugas milik user B (403 Forbidden).' }
+        ]
+      },
+      {
+        id: 'fase5',
+        badge: 'FASE 5 • MINGGU 9–10',
+        title: 'Caching, Rate Limiting, Testing & Deployment',
+        desc: 'Menyempurnakan final project TaskFlow API agar siap dipamerkan di portofolio.',
+        gradient: 'from-rose-700 via-pink-600 to-orange-600',
+        concepts: [
+          'Caching (Cache-Aside Pattern) untuk mengurangi beban query berulang ke database.',
+          'Rate Limiting untuk mencegah spam/DDoS sederhana.',
+          'Dokumentasi API interaktif (Swagger/OpenAPI) agar mudah diintegrasikan dengan frontend.'
+        ],
+        tasks: [
+          { id: 'f5-t1', text: 'Implementasikan rate limiter (misal express-rate-limit) pada endpoint login.' },
+          { id: 'f5-t2', text: 'Tambahkan logging terstruktur (request method, URL, status code, waktu eksekusi).' },
+          { id: 'f5-t3', text: 'Tulis minimal 5 unit/integration test untuk alur utama TaskFlow API.' },
+          { id: 'f5-t4', text: 'Deploy API ke server (Railway/Render/VPS) dan hubungkan dengan frontend sederhana.' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'taskflow_backend_roadmap_v1';
+    let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+      updateProgressUI();
+    }
+
+    function toggleTask(taskId) {
+      checkedState[taskId] = !checkedState[taskId];
+      const lbl = document.getElementById('lbl-' + taskId);
+      if (lbl) lbl.classList.toggle('task-done', !!checkedState[taskId]);
+      saveState();
+    }
+
+    function resetAllProgress() {
+      if (confirm('Yakin ingin mereset semua checklist?')) {
+        checkedState = {};
+        saveState();
+        renderPhases();
+      }
+    }
+
+    function renderPhases() {
+      const container = document.getElementById('phase-container');
+      container.innerHTML = roadmapData.map((p, idx) => `
+        <section id="tab-${p.id}" class="tab-section ${idx === 0 ? '' : 'hidden'} space-y-6">
+          <div class="rounded-3xl bg-gradient-to-r ${p.gradient} text-white p-6 sm:p-8 shadow-lg">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wide mb-2">${p.badge}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">${p.title}</h2>
+            <p class="text-white/90 text-sm mt-1">${p.desc}</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Konsep Inti &amp; Keterkaitan Mata Kuliah</h3>
+            <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+              ${p.concepts.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Checklist Target Implementasi</h3>
+              <span id="phase-pct-${p.id}" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">0/4</span>
+            </div>
+            <div class="space-y-2.5">
+              ${p.tasks.map(t => {
+                const isDone = !!checkedState[t.id];
+                return `
+                  <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition">
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="mt-0.5 w-4 h-4 accent-blue-600 rounded" />
+                    <span id="lbl-${t.id}" class="text-sm text-slate-700 dark:text-slate-200 ${isDone ? 'task-done' : ''}">${t.text}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `).join('');
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      let totalTasks = 0;
+      let totalDone = 0;
+
+      roadmapData.forEach(p => {
+        const pTotal = p.tasks.length;
+        const pDone = p.tasks.filter(t => !!checkedState[t.id]).length;
+        totalTasks += pTotal;
+        totalDone += pDone;
+
+        const badge = document.getElementById('badge-' + p.id);
+        if (badge) badge.textContent = `${pDone}/${pTotal}`;
+        const pBadge = document.getElementById('phase-pct-' + p.id);
+        if (pBadge) pBadge.textContent = `${pDone}/${pTotal} selesai`;
+      });
+
+      const pct = totalTasks ? Math.round((totalDone / totalTasks) * 100) : 0;
+      document.getElementById('sidebar-progress-pct').textContent = pct + '%';
+      document.getElementById('sidebar-progress-bar').style.width = pct + '%';
+      document.getElementById('sidebar-progress-count').textContent = `${totalDone} dari ${totalTasks} tugas selesai`;
+      document.getElementById('header-progress-text').textContent = `${pct}% Selesai`;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-700', 'dark:text-slate-300');
+      });
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-700', 'dark:text-slate-300');
+      }
+      if (window.innerWidth < 1024 && !document.getElementById('sidebar').classList.contains('-translate-x-full')) {
+        toggleMobileSidebar();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+
+    function toggleFocusMode() {
+      document.getElementById('sidebar').classList.toggle('lg:hidden');
+    }
+
+    function handleSearch(q) {
+      const box = document.getElementById('search-results-box');
+      const list = document.getElementById('search-results-list');
+      const term = q.trim().toLowerCase();
+      if (!term) { box.classList.add('hidden'); return; }
+
+      const matches = [];
+      roadmapData.forEach(p => {
+        if (p.title.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term)) {
+          matches.push({ tab: p.id, title: p.title, desc: p.desc });
+        }
+        p.tasks.forEach(t => {
+          if (t.text.toLowerCase().includes(term)) {
+            matches.push({ tab: p.id, title: p.badge, desc: t.text });
+          }
+        });
+      });
+
+      list.innerHTML = matches.length
+        ? matches.map(m => `
+            <button onclick="switchTab('${m.tab}'); closeSearch();" class="w-full text-left p-3 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800 transition">
+              <div class="font-bold text-xs text-blue-600 dark:text-blue-400">${m.title}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${m.desc}</div>
+            </button>
+          `).join('')
+        : '<div class="text-xs text-slate-500 p-2">Tidak ditemukan topik yang cocok.</div>';
+      box.classList.remove('hidden');
+    }
+
+    function closeSearch() {
+      document.getElementById('search-results-box').classList.add('hidden');
+    }
+
+    function calcPagination() {
+      const total = Math.max(0, parseInt(document.getElementById('sim-total').value, 10) || 0);
+      const page = Math.max(1, parseInt(document.getElementById('sim-page').value, 10) || 1);
+      const limit = Math.max(1, parseInt(document.getElementById('sim-limit').value, 10) || 10);
+      const totalPages = Math.max(1, Math.ceil(total / limit));
+      const offset = (page - 1) * limit;
+
+      document.getElementById('sim-output').textContent =
+`// Query SQL yang dijalankan backend:
+SELECT * FROM tasks
+ORDER BY created_at DESC
+LIMIT ${limit} OFFSET ${offset};
+
+// Response JSON Metadata:
+{
+  "page": ${page},
+  "limit": ${limit},
+  "totalItems": ${total},
+  "totalPages": ${totalPages},
+  "hasNextPage": ${page < totalPages}
+}`;
+    }
+
+    window.onload = function () {
+      renderPhases();
+      calcPagination();
+    };
+  </script>
+</body>
+</html>
