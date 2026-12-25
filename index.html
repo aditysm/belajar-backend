@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Backend Engineering Roadmap Interaktif — Project-Based (S1 TI)</title>
+  <title>Backend Engineering Roadmap Interaktif — Panduan Lengkap Step-by-Step (S1 TI)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +58,7 @@
           </div>
           <div>
             <h1 class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white">Backend Roadmap Interaktif</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Project: TaskFlow API • Node.js + TypeScript + PostgreSQL</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Final Project: TaskFlow API • Node.js + TypeScript + PostgreSQL</p>
           </div>
         </div>
       </div>
@@ -66,7 +66,7 @@
       <!-- Global Search -->
       <div class="flex-1 max-w-md hidden sm:block">
         <div class="relative">
-          <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Cari materi, checklist, atau konsep..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition" />
+          <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Cari langkah, konsep, file, atau checklist..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition" />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
       </div>
@@ -92,7 +92,7 @@
   <!-- Search Dropdown -->
   <div id="search-results-box" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-h-96 overflow-y-auto p-4 no-print">
     <div class="flex justify-between items-center pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
-      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Hasil Pencarian</span>
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Hasil Pencarian Materi &amp; Langkah</span>
       <button onclick="closeSearch()" class="text-xs text-rose-600 font-semibold hover:underline">Tutup</button>
     </div>
     <div id="search-results-list" class="space-y-2"></div>
@@ -112,22 +112,26 @@
           <div class="w-full h-2.5 bg-white/25 rounded-full overflow-hidden">
             <div id="sidebar-progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p class="text-[11px] text-blue-100" id="sidebar-progress-count">0 dari 20 tugas selesai</p>
+          <p class="text-[11px] text-blue-100" id="sidebar-progress-count">0 dari 24 langkah selesai</p>
         </div>
 
         <div>
-          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Roadmap Project-Based</p>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Panduan Step-by-Step</p>
           <nav class="space-y-1">
-            <button onclick="switchTab('fase1')" id="nav-fase1" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition bg-blue-600 text-white shadow-sm">
-              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold">F1</span><span>HTTP, TS &amp; REST CRUD</span></span>
-              <span id="badge-fase1" class="text-[10px] opacity-80">0/4</span>
+            <button onclick="switchTab('fase0')" id="nav-fase0" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition bg-blue-600 text-white shadow-sm">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold">F0</span><span>Setup Tools, PATH &amp; Init</span></span>
+              <span id="badge-fase0" class="text-[10px] opacity-80">0/4</span>
+            </button>
+            <button onclick="switchTab('fase1')" id="nav-fase1" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F1</span><span>HTTP, TS &amp; REST CRUD</span></span>
+              <span id="badge-fase1" class="text-[10px] opacity-70">0/4</span>
             </button>
             <button onclick="switchTab('fase2')" id="nav-fase2" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
               <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F2</span><span>Struktur Data &amp; Algo</span></span>
               <span id="badge-fase2" class="text-[10px] opacity-70">0/4</span>
             </button>
             <button onclick="switchTab('fase3')" id="nav-fase3" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F3</span><span>PostgreSQL &amp; ERD</span></span>
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F3</span><span>PostgreSQL, ERD &amp; SQL</span></span>
               <span id="badge-fase3" class="text-[10px] opacity-70">0/4</span>
             </button>
             <button onclick="switchTab('fase4')" id="nav-fase4" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -142,11 +146,11 @@
         </div>
 
         <div>
-          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-2">Alat Bantu &amp; Referensi</p>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-2">Laboratorium &amp; Referensi</p>
           <nav class="space-y-1">
             <button onclick="switchTab('sim')" id="nav-sim" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
               <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 flex items-center justify-center text-xs font-bold">🧪</span>
-              <span>Lab HTTP &amp; Pagination</span>
+              <span>Lab Pagination &amp; HTTP</span>
             </button>
             <button onclick="switchTab('ref')" id="nav-ref" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
               <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 flex items-center justify-center text-xs font-bold">📚</span>
@@ -168,26 +172,45 @@
       <section id="tab-sim" class="tab-section hidden space-y-6">
         <div class="rounded-3xl bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-700 text-white p-6 shadow-lg">
           <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">LABORATORIUM INTERAKTIF</span>
-          <h2 class="text-2xl font-extrabold">Simulator Pagination &amp; Offset SQL</h2>
-          <p class="text-purple-100 text-sm mt-1">Pahami rumus `LIMIT` dan `OFFSET` yang selalu dipakai di endpoint list REST API.</p>
+          <h2 class="text-2xl font-extrabold">Simulator Pagination SQL &amp; Status Code HTTP</h2>
+          <p class="text-purple-100 text-sm mt-1">Pahami rumus LIMIT/OFFSET serta cara kerja status code sebelum mengimplementasikannya sendiri.</p>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-semibold mb-1">Total Data (totalItems)</label>
-              <input type="number" id="sim-total" value="53" min="0" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-base">1. Kalkulator Pagination (LIMIT &amp; OFFSET)</h3>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Total Data</label>
+                <input type="number" id="sim-total" value="53" min="0" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Halaman (page)</label>
+                <input type="number" id="sim-page" value="2" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Limit/Hal</label>
+                <input type="number" id="sim-limit" value="10" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Halaman Saat Ini (page)</label>
-              <input type="number" id="sim-page" value="2" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+            <pre id="sim-output" class="p-4 rounded-2xl bg-slate-900 text-emerald-300 text-xs code-font overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-base">2. Cek Skenario HTTP Status Code</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="showHttpCase(200)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">200 OK</button>
+              <button onclick="showHttpCase(201)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">201 Created</button>
+              <button onclick="showHttpCase(400)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">400 Bad Request</button>
+              <button onclick="showHttpCase(401)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">401 Unauthorized</button>
+              <button onclick="showHttpCase(403)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">403 Forbidden</button>
+              <button onclick="showHttpCase(404)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">404 Not Found</button>
+              <button onclick="showHttpCase(500)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">500 Server Error</button>
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Data per Halaman (limit)</label>
-              <input type="number" id="sim-limit" value="10" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+            <div id="http-case-output" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              Pilih salah satu tombol status code di atas untuk melihat kapan backend harus mengembalikannya.
             </div>
           </div>
-          <pre id="sim-output" class="p-4 rounded-2xl bg-slate-900 text-emerald-300 text-xs code-font overflow-x-auto leading-relaxed"></pre>
         </div>
       </section>
 
@@ -195,34 +218,48 @@
       <section id="tab-ref" class="tab-section hidden space-y-6">
         <div class="rounded-3xl bg-gradient-to-r from-amber-600 to-orange-600 text-white p-6 shadow-lg">
           <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">ARSITEKTUR &amp; REFERENSI</span>
-          <h2 class="text-2xl font-extrabold">Struktur Folder TaskFlow API &amp; Sumber Belajar</h2>
-          <p class="text-amber-100 text-sm mt-1">Pola Layered Architecture (Routes → Controllers → Services → Repositories) yang rapi dan mudah diuji.</p>
+          <h2 class="text-2xl font-extrabold">Struktur Folder Final Project &amp; Sumber Belajar</h2>
+          <p class="text-amber-100 text-sm mt-1">Pola Layered Architecture (Routes → Controllers → Services → Repositories) untuk TaskFlow API.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
-            <h3 class="font-bold text-base">Struktur Folder Standar</h3>
+            <h3 class="font-bold text-base">Peta Folder &amp; Tugas Setiap File</h3>
             <pre class="p-4 rounded-2xl bg-slate-900 text-cyan-300 text-xs code-font leading-relaxed overflow-x-auto">taskflow-api/
-├── src/
-│   ├── config/        # env &amp; koneksi DB
-│   ├── routes/        # definisi endpoint HTTP
-│   ├── controllers/   # terima req, kirim res
-│   ├── services/      # logika bisnis &amp; algo
-│   ├── repositories/  # query SQL / ORM
-│   ├── middlewares/   # auth JWT, error, log
-│   ├── utils/         # helper hash, pagination
-│   └── app.ts         # entry point Express
-├── package.json
-└── tsconfig.json</pre>
+├── .env                  # Variabel rahasia (PORT, DB_URL, JWT_SECRET)
+├── .gitignore            # Abaikan node_modules &amp; .env
+├── package.json          # Daftar library &amp; script npm
+├── tsconfig.json         # Aturan compiler TypeScript
+└── src/
+    ├── config/
+    │   └── database.ts   # Inisialisasi koneksi pool PostgreSQL
+    ├── middlewares/
+    │   ├── auth.ts       # Verifikasi token JWT
+    │   └── error.ts      # Penangkap error global (Express)
+    ├── routes/
+    │   ├── auth.route.ts # Daftar endpoint /api/auth/*
+    │   └── task.route.ts # Daftar endpoint /api/tasks/*
+    ├── controllers/
+    │   ├── auth.ctrl.ts  # Baca req.body, panggil service, kirim res
+    │   └── task.ctrl.ts  # Baca query/params, kirim JSON + status code
+    ├── services/
+    │   ├── auth.svc.ts   # Hashing password, cek login, terbitkan JWT
+    │   └── task.svc.ts   # Logika bisnis, sorting, validasi kepemilikan
+    ├── repositories/
+    │   └── task.repo.ts  # Kumpulan query SQL (SELECT/INSERT/UPDATE/DELETE)
+    ├── utils/
+    │   └── pagination.ts # Fungsi hitung offset &amp; metadata halaman
+    └── app.ts            # Titik masuk server Express &amp; pasang middleware</pre>
           </div>
-          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
-            <h3 class="font-bold text-base">Referensi Belajar Gratis</h3>
-            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-              <li><b>Roadmap.sh (Backend):</b> Peta konsep lengkap HTTP, DNS, REST, dan keamanan.</li>
-              <li><b>MDN Web Docs (HTTP):</b> Referensi status code, header, dan metode request.</li>
-              <li><b>PostgreSQL Tutorial (postgresqltutorial.com):</b> Latihan SQL dari `JOIN` hingga `INDEX`.</li>
-              <li><b>TypeScript Handbook:</b> Pendalaman tipe data statis, generic, dan interface.</li>
-              <li><b>Express.js Official Guide:</b> Pemahaman middleware dan error handling.</li>
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h3 class="font-bold text-base">Daftar Referensi Resmi (Gratis)</h3>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li><b>Node.js (nodejs.org):</b> Unduh versi LTS (Long Term Support) agar stabil untuk belajar dan deployment.</li>
+              <li><b>PostgreSQL (postgresql.org):</b> Database relasional standar industri yang cocok untuk mata kuliah Basis Data.</li>
+              <li><b>Postman / Bruno:</b> Aplikasi untuk mengirim request HTTP (GET/POST/PUT/DELETE) tanpa membuat frontend terlebih dahulu.</li>
+              <li><b>MDN Web Docs (HTTP):</b> Panduan lengkap method, header, CORS, dan status code.</li>
+              <li><b>Roadmap.sh (Backend):</b> Peta visual untuk melihat posisi ilmu yang sedang Anda pelajari.</li>
+              <li><b>PostgreSQL Tutorial (postgresqltutorial.com):</b> Tempat latihan sintaks SQL dasar hingga indexing.</li>
             </ul>
           </div>
         </div>
@@ -233,98 +270,336 @@
   <script>
     const roadmapData = [
       {
+        id: 'fase0',
+        badge: 'FASE 0 • PERSIAPAN LINGKUNGAN',
+        title: 'Download Tools, Setup PATH/ENV & Inisialisasi Proyek',
+        desc: 'Jangan langsung menulis kode sebelum mesin pengembangan (runtime, git, database, dan API client) siap berjalan di terminal.',
+        gradient: 'from-slate-800 via-slate-700 to-blue-900',
+        diagram: `
+          <svg viewBox="0 0 640 120" class="w-full max-w-2xl h-auto mx-auto">
+            <rect x="10" y="30" width="130" height="58" rx="12" fill="#2563eb"/>
+            <text x="75" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1. Install Tools</text>
+            <text x="75" y="72" font-size="9" fill="#dbeafe" text-anchor="middle">Node LTS, Git, PG</text>
+            <line x1="140" y1="59" x2="175" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="175,54 185,59 175,64" fill="#64748b"/>
+
+            <rect x="185" y="30" width="130" height="58" rx="12" fill="#4f46e5"/>
+            <text x="250" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2. Cek PATH</text>
+            <text x="250" y="72" font-size="9" fill="#e0e7ff" text-anchor="middle">node -v / git -v</text>
+            <line x1="315" y1="59" x2="350" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="350,54 360,59 350,64" fill="#64748b"/>
+
+            <rect x="360" y="30" width="130" height="58" rx="12" fill="#0d9488"/>
+            <text x="425" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3. Init Folder</text>
+            <text x="425" y="72" font-size="9" fill="#ccfbf1" text-anchor="middle">npm init &amp; tsc --init</text>
+            <line x1="490" y1="59" x2="525" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="525,54 535,59 525,64" fill="#64748b"/>
+
+            <rect x="535" y="30" width="95" height="58" rx="12" fill="#d97706"/>
+            <text x="582" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4. File .env</text>
+            <text x="582" y="72" font-size="9" fill="#fef3c7" text-anchor="middle">PORT &amp; DB</text>
+          </svg>
+        `,
+        steps: [
+          {
+            title: 'Langkah 1: Unduh & Install Software Wajib',
+            detail: 'Kunjungi <b>nodejs.org</b> (pilih versi <b>LTS</b>), <b>git-scm.com</b> (untuk version control), <b>postgresql.org</b> (pilih installer sesuai OS Anda, saat install catat password user <i>postgres</i>), dan <b>usebruno.com</b> atau <b>postman.com</b> sebagai API client. Pastikan VS Code sudah terpasang.'
+          },
+          {
+            title: 'Langkah 2: Verifikasi Environment Variable (PATH)',
+            detail: 'Buka terminal (PowerShell/CMD/Bash), lalu jalankan <code>node -v</code>, <code>npm -v</code>, dan <code>git --version</code>. Jika muncul pesan <i>command not found</i> di Windows, buka <b>Edit the system environment variables → Environment Variables → Path</b>, lalu pastikan folder instalasi Node.js (biasanya <code>C:\\Program Files\\nodejs\\</code>) sudah terdaftar.'
+          },
+          {
+            title: 'Langkah 3: Buat Folder Proyek & Inisialisasi NPM + TypeScript',
+            detail: 'Buat folder baru bernama <code>taskflow-api</code>, masuk ke dalamnya lewat terminal, lalu jalankan perintah: <code>npm init -y</code> (membuat <code>package.json</code>), <code>npm install express dotenv cors zod</code> (library utama), dan <code>npm install -D typescript tsx @types/node @types/express</code> (tools development). Terakhir jalankan <code>npx tsc --init</code> untuk membuat <code>tsconfig.json</code>.'
+          },
+          {
+            title: 'Langkah 4: Siapkan File .env & .gitignore',
+            detail: 'Di root folder, buat file <code>.env</code> yang isinya mendefinisikan variabel: <code>PORT=3000</code>, <code>DATABASE_URL=...</code> (nanti diisi di Fase 3), dan <code>JWT_SECRET=rahasia_lokal_anda</code>. Buat juga file <code>.gitignore</code> berisi <code>node_modules/</code>, <code>dist/</code>, dan <code>.env</code> agar kunci rahasia tidak ikut ter-upload ke GitHub.'
+          }
+        ],
+        tasks: [
+          { id: 'f0-t1', text: 'Node.js LTS, Git, PostgreSQL, dan Postman/Bruno sudah terinstall.' },
+          { id: 'f0-t2', text: 'Perintah node -v, npm -v, dan git --version berhasil tampil di terminal.' },
+          { id: 'f0-t3', text: 'Folder taskflow-api sudah punya package.json, tsconfig.json, dan folder src/.' },
+          { id: 'f0-t4', text: 'File .env dan .gitignore sudah dibuat di root proyek.' }
+        ]
+      },
+      {
         id: 'fase1',
         badge: 'FASE 1 • MINGGU 1–2',
         title: 'Fundamental HTTP, TypeScript & REST CRUD Dasar',
-        desc: 'Membangun fondasi server Express.js dengan TypeScript dan memahami cara kerja Request-Response dari kacamata backend.',
+        desc: 'Memahami alur Request-Response di server backend dan memisahkan tanggung jawab file dengan Layered Architecture.',
         gradient: 'from-blue-700 via-blue-600 to-indigo-700',
-        concepts: [
-          'Siklus HTTP: Method (GET, POST, PUT, PATCH, DELETE), Headers, Body, dan Status Code (200, 201, 400, 401, 404, 500).',
-          'Pemisahan tanggung jawab: Routes, Controllers, dan Services.',
-          'Penanganan error terpusat (Global Error Handling Middleware).'
+        diagram: `
+          <svg viewBox="0 0 640 120" class="w-full max-w-2xl h-auto mx-auto">
+            <rect x="10" y="30" width="110" height="58" rx="12" fill="#0ea5e9"/>
+            <text x="65" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Client</text>
+            <text x="65" y="72" font-size="9" fill="#e0f2fe" text-anchor="middle">Postman / Web</text>
+            <line x1="120" y1="59" x2="155" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="155,54 165,59 155,64" fill="#64748b"/>
+
+            <rect x="165" y="30" width="110" height="58" rx="12" fill="#2563eb"/>
+            <text x="220" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Route</text>
+            <text x="220" y="72" font-size="9" fill="#dbeafe" text-anchor="middle">URL &amp; Method</text>
+            <line x1="275" y1="59" x2="310" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="310,54 320,59 310,64" fill="#64748b"/>
+
+            <rect x="320" y="30" width="120" height="58" rx="12" fill="#4f46e5"/>
+            <text x="380" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Controller</text>
+            <text x="380" y="72" font-size="9" fill="#e0e7ff" text-anchor="middle">Validasi &amp; JSON</text>
+            <line x1="440" y1="59" x2="475" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="475,54 485,59 475,64" fill="#64748b"/>
+
+            <rect x="485" y="30" width="140" height="58" rx="12" fill="#059669"/>
+            <text x="555" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Service</text>
+            <text x="555" y="72" font-size="9" fill="#d1fae5" text-anchor="middle">Logika &amp; Data</text>
+          </svg>
+        `,
+        steps: [
+          {
+            title: 'Buat src/app.ts (Entry Point Server)',
+            detail: 'Keperluan file: meng-load <code>dotenv</code>, membuat instance Express, memasang middleware <code>express.json()</code> agar server bisa membaca body JSON, mendaftarkan route <code>/api/tasks</code>, memasang penangkap error global di urutan paling bawah, dan menjalankan <code>app.listen(PORT)</code>.'
+          },
+          {
+            title: 'Buat src/routes/task.route.ts',
+            detail: 'Keperluan file: hanya memetakan pasangan HTTP Method + URL ke fungsi Controller. Contoh pemetaan: <code>GET /</code> (ambil semua), <code>GET /:id</code> (ambil satu), <code>POST /</code> (tambah baru), <code>PATCH /:id</code> (ubah sebagian), <code>DELETE /:id</code> (hapus).'
+          },
+          {
+            title: 'Buat src/controllers/task.ctrl.ts & Validasi Zod',
+            detail: 'Keperluan file: mengambil data dari <code>req.body</code> atau <code>req.params.id</code>, memvalidasi tipe dan panjang teks menggunakan skema Zod (misal: title wajib string minimal 3 karakter), memanggil fungsi di Service, lalu mengembalikan <code>res.status(200/201).json(...)</code>.'
+          },
+          {
+            title: 'Buat src/services/task.svc.ts (In-Memory Sementara)',
+            detail: 'Keperluan file: menyimpan array tugas sementara berisi tipe objek <code>{ id, title, status, priority, createdAt }</code>. Implementasikan logika tambah, cari berdasarkan ID (lempar error 404 jika tidak ketemu), ubah, dan hapus.'
+          }
         ],
         tasks: [
-          { id: 'f1-t1', text: 'Inisialisasi project Node.js + TypeScript + Express.js + tsx (auto-reload).' },
-          { id: 'f1-t2', text: 'Buat endpoint CRUD /api/tasks menggunakan penyimpanan in-memory (array sementara).' },
-          { id: 'f1-t3', text: 'Tambahkan validasi input body dengan Zod dan response JSON yang konsisten.' },
-          { id: 'f1-t4', text: 'Uji seluruh endpoint menggunakan Postman / Thunder Client / Bruno.' }
+          { id: 'f1-t1', text: 'Server Express + TypeScript berhasil dijalankan dengan tsx watch src/app.ts.' },
+          { id: 'f1-t2', text: 'Semua endpoint CRUD /api/tasks (GET, POST, PATCH, DELETE) merespons JSON.' },
+          { id: 'f1-t3', text: 'Input tidak valid ditolak oleh Zod dengan status code 400 Bad Request.' },
+          { id: 'f1-t4', text: 'Global Error Middleware menangkap error tanpa membuat server crash.' }
         ]
       },
       {
         id: 'fase2',
         badge: 'FASE 2 • MINGGU 3–4',
-        title: 'Struktur Data, Kompleksitas & Algoritma di Backend',
-        desc: 'Menghubungkan teori mata kuliah Struktur Data & Algoritma langsung ke fitur nyata TaskFlow API.',
+        title: 'Struktur Data, Kompleksitas Waktu & Algoritma',
+        desc: 'Menghubungkan materi kuliah Algoritma & Struktur Data langsung ke performa backend.',
         gradient: 'from-indigo-700 via-blue-600 to-cyan-600',
-        concepts: [
-          'Hash Map (Map/Object): Mempercepat pencarian tugas berdasarkan ID dari O(n) menjadi O(1).',
-          'Sorting & Filtering: Mengurutkan tugas berdasarkan prioritas/deadline dengan komparator kustom.',
-          'Pagination: Membagi respons data besar agar tidak membebani memori server & jaringan.'
+        diagram: `
+          <svg viewBox="0 0 640 120" class="w-full max-w-2xl h-auto mx-auto">
+            <rect x="20" y="18" width="270" height="84" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+            <text x="155" y="42" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">Array Search — O(n)</text>
+            <text x="155" y="62" font-size="10" fill="#7f1d1d" text-anchor="middle">Cek satu per satu dari index 0..n</text>
+            <text x="155" y="80" font-size="9" fill="#991b1b" text-anchor="middle">Lambat saat data mencapai 100.000 baris</text>
+
+            <text x="320" y="65" font-size="18" font-weight="bold" fill="#2563eb" text-anchor="middle">→</text>
+
+            <rect x="350" y="18" width="270" height="84" rx="14" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+            <text x="485" y="42" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Hash Map Lookup — O(1)</text>
+            <text x="485" y="62" font-size="10" fill="#064e3b" text-anchor="middle">Langsung menuju key = id tugas</text>
+            <text x="485" y="80" font-size="9" fill="#065f46" text-anchor="middle">Waktu akses konstan meski data besar</text>
+          </svg>
+        `,
+        steps: [
+          {
+            title: 'Langkah 1: Refactor Array ke Hash Map (Map<string, Task>)',
+            detail: 'Di dalam <code>task.svc.ts</code>, ganti array biasa dengan struktur data <code>Map</code> di JavaScript/TypeScript. Tujuannya agar pencarian <code>getTaskById</code>, <code>updateTask</code>, dan <code>deleteTask</code> memiliki kompleksitas waktu <b>O(1)</b> alih-alih <b>O(n)</b>.'
+          },
+          {
+            title: 'Langkah 2: Filtering dengan Query Parameters',
+            detail: 'Baca parameter opsional dari <code>req.query</code> seperti <code>?status=done&amp;priority=high</code>. Saring nilai dari Map hanya yang cocok dengan kriteria tersebut.'
+          },
+          {
+            title: 'Langkah 3: Sorting Kustom (Komparator)',
+            detail: 'Terima parameter <code>?sortBy=deadline&amp;order=asc</code>. Tulis fungsi komparator untuk mengurutkan angka/tanggal/prioritas (high &gt; medium &gt; low).'
+          },
+          {
+            title: 'Langkah 4: Buat src/utils/pagination.ts',
+            detail: 'Keperluan file: menerima <code>page</code>, <code>limit</code>, dan array data, lalu menghitung <code>startIndex = (page - 1) * limit</code>, memotong data dengan <code>slice</code>, dan mengembalikan metadata <code>{ page, limit, totalItems, totalPages, hasNextPage }</code>.'
+          }
         ],
         tasks: [
-          { id: 'f2-t1', text: 'Refactor penyimpanan in-memory dari Array ke Map<string, Task> untuk lookup O(1).' },
-          { id: 'f2-t2', text: 'Implementasikan query parameter ?status=done&priority=high untuk filtering.' },
-          { id: 'f2-t3', text: 'Implementasikan sorting dinamis (?sortBy=deadline&order=asc).' },
-          { id: 'f2-t4', text: 'Tambahkan pagination (?page=1&limit=10) beserta metadata totalPages.' }
+          { id: 'f2-t1', text: 'Penyimpanan in-memory sudah memakai Map<string, Task>.' },
+          { id: 'f2-t2', text: 'Endpoint GET /api/tasks mendukung filter status dan priority.' },
+          { id: 'f2-t3', text: 'Endpoint mendukung sorting dinamis (asc/desc).' },
+          { id: 'f2-t4', text: 'Response list sudah dilengkapi pagination dan metadata lengkap.' }
         ]
       },
       {
         id: 'fase3',
         badge: 'FASE 3 • MINGGU 5–6',
-        title: 'Basis Data Relasional (PostgreSQL) & Perancangan ERD',
-        desc: 'Memindahkan data dari memori sementara ke database permanen menggunakan SQL yang efisien.',
+        title: 'Basis Data Relasional (PostgreSQL), ERD & SQL',
+        desc: 'Memindahkan data ke PostgreSQL agar permanen, sekaligus melatih perancangan tabel dan optimasi query B-Tree Index.',
         gradient: 'from-cyan-700 via-teal-600 to-emerald-600',
-        concepts: [
-          'Relasi 1-to-Many: 1 User memiliki banyak Project, 1 Project memiliki banyak Task.',
-          'SQL Dasar & Menengah: JOIN, GROUP BY, Transaction (ACID).',
-          'B-Tree Index: Mempercepat query WHERE dan ORDER BY pada tabel berukuran besar.'
+        diagram: `
+          <svg viewBox="0 0 640 130" class="w-full max-w-2xl h-auto mx-auto">
+            <rect x="20" y="20" width="160" height="90" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="100" y="42" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">users</text>
+            <text x="34" y="62" font-size="10" fill="#fff">PK id (UUID)</text>
+            <text x="34" y="78" font-size="10" fill="#cbd5e1">email (UNIQUE)</text>
+            <text x="34" y="94" font-size="10" fill="#cbd5e1">password_hash</text>
+
+            <line x1="180" y1="65" x2="240" y2="65" stroke="#94a3b8" stroke-width="2"/>
+            <text x="210" y="57" font-size="9" font-weight="bold" fill="#64748b" text-anchor="middle">1 : N</text>
+
+            <rect x="240" y="20" width="160" height="90" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+            <text x="320" y="42" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">projects</text>
+            <text x="254" y="62" font-size="10" fill="#fff">PK id (UUID)</text>
+            <text x="254" y="78" font-size="10" fill="#fde047">FK user_id</text>
+            <text x="254" y="94" font-size="10" fill="#cbd5e1">name (VARCHAR)</text>
+
+            <line x1="400" y1="65" x2="460" y2="65" stroke="#94a3b8" stroke-width="2"/>
+            <text x="430" y="57" font-size="9" font-weight="bold" fill="#64748b" text-anchor="middle">1 : N</text>
+
+            <rect x="460" y="20" width="160" height="90" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="540" y="42" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">tasks</text>
+            <text x="474" y="62" font-size="10" fill="#fff">PK id (UUID)</text>
+            <text x="474" y="78" font-size="10" fill="#fde047">FK project_id</text>
+            <text x="474" y="94" font-size="10" fill="#cbd5e1">title, status, priority</text>
+          </svg>
+        `,
+        steps: [
+          {
+            title: 'Langkah 1: Buat Database & Tabel (SQL DDL)',
+            detail: 'Buka pgAdmin atau terminal <code>psql</code>, buat database baru <code>CREATE DATABASE taskflow;</code>, lalu jalankan perintah <code>CREATE TABLE</code> untuk tabel <code>users</code>, <code>projects</code>, dan <code>tasks</code> lengkap dengan Primary Key dan Foreign Key.'
+          },
+          {
+            title: 'Langkah 2: Buat src/config/database.ts',
+            detail: 'Install driver <code>pg</code> (<code>npm install pg @types/pg</code>). Keperluan file: membaca <code>DATABASE_URL</code> dari <code>.env</code>, membuat <i>Connection Pool</i> agar server tidak membuka-tutup koneksi baru di setiap request.'
+          },
+          {
+            title: 'Langkah 3: Buat src/repositories/task.repo.ts',
+            detail: 'Keperluan file: memisahkan semua sintaks SQL dari Service. Wajib gunakan <b>parameterized query</b> seperti <code>SELECT * FROM tasks WHERE id = $1</code> untuk mencegah serangan <b>SQL Injection</b>.'
+          },
+          {
+            title: 'Langkah 4: Tambah B-Tree Index & Uji Performa',
+            detail: 'Jalankan <code>CREATE INDEX idx_tasks_project_status ON tasks(project_id, status);</code> lalu gunakan perintah <code>EXPLAIN ANALYZE SELECT ...</code> untuk melihat perbedaan waktu eksekusi sebelum dan sesudah ada index.'
+          }
         ],
         tasks: [
-          { id: 'f3-t1', text: 'Rancang ERD tabel users, projects, dan tasks lengkap dengan Primary & Foreign Key.' },
-          { id: 'f3-t2', text: 'Setup PostgreSQL lokal atau cloud (Supabase/Neon) dan hubungkan dengan driver pg / Prisma.' },
-          { id: 'f3-t3', text: 'Ubah layer repository agar seluruh CRUD membaca dan menulis langsung ke PostgreSQL.' },
-          { id: 'f3-t4', text: 'Tambahkan index pada kolom project_id dan status, lalu cek dengan EXPLAIN ANALYZE.' }
+          { id: 'f3-t1', text: 'Tabel users, projects, dan tasks sudah dibuat di PostgreSQL.' },
+          { id: 'f3-t2', text: 'Connection pool di src/config/database.ts berhasil terhubung.' },
+          { id: 'f3-t3', text: 'Seluruh CRUD memakai repository SQL dengan parameterized query ($1, $2).' },
+          { id: 'f3-t4', text: 'Index sudah dibuat pada kolom project_id dan status.' }
         ]
       },
       {
         id: 'fase4',
         badge: 'FASE 4 • MINGGU 7–8',
-        title: 'Autentikasi JWT, Hashing & Keamanan API',
-        desc: 'Melindungi endpoint agar setiap pengguna hanya dapat mengakses proyek dan tugas miliknya sendiri.',
+        title: 'Autentikasi JWT, Password Hashing & Otorisasi',
+        desc: 'Melindungi API agar setiap pengguna hanya dapat melihat dan memodifikasi data miliknya sendiri.',
         gradient: 'from-violet-700 via-purple-600 to-indigo-700',
-        concepts: [
-          'Kriptografi praktis: Password Hashing satu arah (bcrypt/argon2) vs Enkripsi.',
-          'Stateless Auth dengan JWT (Header, Payload, Signature).',
-          'Otorisasi & RBAC: Membedakan hak akses owner proyek dan member.'
+        diagram: `
+          <svg viewBox="0 0 640 120" class="w-full max-w-2xl h-auto mx-auto">
+            <rect x="15" y="30" width="130" height="58" rx="12" fill="#7c3aed"/>
+            <text x="80" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1. Register</text>
+            <text x="80" y="72" font-size="9" fill="#ede9fe" text-anchor="middle">Hash bcrypt → DB</text>
+            <line x1="145" y1="59" x2="180" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="180,54 190,59 180,64" fill="#64748b"/>
+
+            <rect x="190" y="30" width="130" height="58" rx="12" fill="#2563eb"/>
+            <text x="255" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2. Login</text>
+            <text x="255" y="72" font-size="9" fill="#dbeafe" text-anchor="middle">Bandingkan hash</text>
+            <line x1="320" y1="59" x2="355" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="355,54 365,59 355,64" fill="#64748b"/>
+
+            <rect x="365" y="30" width="120" height="58" rx="12" fill="#059669"/>
+            <text x="425" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3. Terbitkan</text>
+            <text x="425" y="72" font-size="9" fill="#d1fae5" text-anchor="middle">Token JWT</text>
+            <line x1="485" y1="59" x2="515" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="515,54 525,59 515,64" fill="#64748b"/>
+
+            <rect x="525" y="30" width="100" height="58" rx="12" fill="#d97706"/>
+            <text x="575" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4. Proteksi</text>
+            <text x="575" y="72" font-size="9" fill="#fef3c7" text-anchor="middle">Cek Header</text>
+          </svg>
+        `,
+        steps: [
+          {
+            title: 'Langkah 1: Install Library Keamanan',
+            detail: 'Jalankan <code>npm install bcryptjs jsonwebtoken</code> beserta tipenya <code>npm install -D @types/bcryptjs @types/jsonwebtoken</code>.'
+          },
+          {
+            title: 'Langkah 2: Buat Auth Service (Register & Login)',
+            detail: 'Di <code>src/services/auth.svc.ts</code>: saat Register, acak password menggunakan <code>bcrypt.hash</code> sebelum disimpan ke DB. Saat Login, cek kecocokan dengan <code>bcrypt.compare</code>, lalu tanda tangani token JWT berisi <code>{ userId, email }</code> memakai <code>JWT_SECRET</code> dari <code>.env</code>.'
+          },
+          {
+            title: 'Langkah 3: Buat src/middlewares/auth.ts',
+            detail: 'Keperluan file: membaca header <code>Authorization: Bearer &lt;token&gt;</code>, memverifikasi token menggunakan <code>jwt.verify</code>. Jika tidak ada atau kedaluwarsa, kirim <b>401 Unauthorized</b>. Jika valid, tempelkan <code>userId</code> ke objek <code>req</code> lalu panggil <code>next()</code>.'
+          },
+          {
+            title: 'Langkah 4: Cek Kepemilikan Data (Otorisasi)',
+            detail: 'Pada fungsi update/delete di <code>task.svc.ts</code>, pastikan <code>project.user_id === req.userId</code>. Jika berbeda, lempar error <b>403 Forbidden</b>.'
+          }
         ],
         tasks: [
-          { id: 'f4-t1', text: 'Buat endpoint POST /api/auth/register dengan password hashing menggunakan bcrypt.' },
-          { id: 'f4-t2', text: 'Buat endpoint POST /api/auth/login yang menerbitkan Access Token JWT.' },
-          { id: 'f4-t3', text: 'Buat middleware verifyToken untuk memproteksi seluruh route /api/tasks.' },
-          { id: 'f4-t4', text: 'Pastikan user A tidak bisa menghapus atau mengubah tugas milik user B (403 Forbidden).' }
+          { id: 'f4-t1', text: 'Endpoint POST /api/auth/register menyimpan password dalam bentuk hash bcrypt.' },
+          { id: 'f4-t2', text: 'Endpoint POST /api/auth/login mengembalikan token JWT.' },
+          { id: 'f4-t3', text: 'Middleware verifyToken memblokir request tanpa token (401).' },
+          { id: 'f4-t4', text: 'Pengguna tidak bisa mengedit/menghapus tugas milik pengguna lain (403).' }
         ]
       },
       {
         id: 'fase5',
         badge: 'FASE 5 • MINGGU 9–10',
-        title: 'Caching, Rate Limiting, Testing & Deployment',
-        desc: 'Menyempurnakan final project TaskFlow API agar siap dipamerkan di portofolio.',
+        title: 'Rate Limiting, Logging, Testing & Deployment',
+        desc: 'Tahap akhir untuk membuat API stabil, aman dari spam, terdokumentasi, dan online di internet.',
         gradient: 'from-rose-700 via-pink-600 to-orange-600',
-        concepts: [
-          'Caching (Cache-Aside Pattern) untuk mengurangi beban query berulang ke database.',
-          'Rate Limiting untuk mencegah spam/DDoS sederhana.',
-          'Dokumentasi API interaktif (Swagger/OpenAPI) agar mudah diintegrasikan dengan frontend.'
+        diagram: `
+          <svg viewBox="0 0 640 120" class="w-full max-w-2xl h-auto mx-auto">
+            <rect x="20" y="30" width="130" height="58" rx="12" fill="#e11d48"/>
+            <text x="85" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Rate Limiter</text>
+            <text x="85" y="72" font-size="9" fill="#ffe4e6" text-anchor="middle">Cegah Spam Login</text>
+            <line x1="150" y1="59" x2="185" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="185,54 195,59 185,64" fill="#64748b"/>
+
+            <rect x="195" y="30" width="130" height="58" rx="12" fill="#f97316"/>
+            <text x="260" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Logger</text>
+            <text x="260" y="72" font-size="9" fill="#ffedd5" text-anchor="middle">Method, URL, ms</text>
+            <line x1="325" y1="59" x2="360" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="360,54 370,59 360,64" fill="#64748b"/>
+
+            <rect x="370" y="30" width="120" height="58" rx="12" fill="#0d9488"/>
+            <text x="430" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Unit Test</text>
+            <text x="430" y="72" font-size="9" fill="#ccfbf1" text-anchor="middle">Vitest / Jest</text>
+            <line x1="490" y1="59" x2="520" y2="59" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="520,54 530,59 520,64" fill="#64748b"/>
+
+            <rect x="520" y="30" width="105" height="58" rx="12" fill="#2563eb"/>
+            <text x="572" y="55" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Deploy</text>
+            <text x="572" y="72" font-size="9" fill="#dbeafe" text-anchor="middle">Render / Railway</text>
+          </svg>
+        `,
+        steps: [
+          {
+            title: 'Langkah 1: Pasang Rate Limiter & Request Logger',
+            detail: 'Install <code>express-rate-limit</code> dan batasi endpoint <code>/api/auth/login</code> maksimal 5 percobaan per menit per IP. Buat juga middleware sederhana yang mencetak <code>method</code>, <code>url</code>, <code>statusCode</code>, dan lama eksekusi (dalam milidetik).'
+          },
+          {
+            title: 'Langkah 2: Tulis Pengujian Otomatis (Testing)',
+            detail: 'Gunakan <code>vitest</code> atau <code>jest</code> untuk menguji fungsi penting seperti perhitungan <code>pagination.ts</code> dan alur validasi input.'
+          },
+          {
+            title: 'Langkah 3: Build TypeScript & Upload ke GitHub',
+            detail: 'Tambahkan script <code>"build": "tsc"</code> dan <code>"start": "node dist/app.js"</code> di <code>package.json</code>. Uji <code>npm run build</code> agar tidak ada error tipe data, lalu push ke repository GitHub.'
+          },
+          {
+            title: 'Langkah 4: Deploy Online',
+            detail: 'Hubungkan repository GitHub ke platform hosting gratis seperti Render atau Railway, masukkan Environment Variables (<code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>PORT</code>) di dashboard hosting tersebut, dan uji API online Anda dari Postman.'
+          }
         ],
         tasks: [
-          { id: 'f5-t1', text: 'Implementasikan rate limiter (misal express-rate-limit) pada endpoint login.' },
-          { id: 'f5-t2', text: 'Tambahkan logging terstruktur (request method, URL, status code, waktu eksekusi).' },
-          { id: 'f5-t3', text: 'Tulis minimal 5 unit/integration test untuk alur utama TaskFlow API.' },
-          { id: 'f5-t4', text: 'Deploy API ke server (Railway/Render/VPS) dan hubungkan dengan frontend sederhana.' }
+          { id: 'f5-t1', text: 'Rate limiter sudah aktif di endpoint login.' },
+          { id: 'f5-t2', text: 'Request logger mencetak method, path, status, dan durasi ms.' },
+          { id: 'f5-t3', text: 'Minimal 3-5 automated test berhasil lulus.' },
+          { id: 'f5-t4', text: 'API berhasil di-deploy dan bisa diakses lewat URL publik.' }
         ]
       }
     ];
 
-    const STORAGE_KEY = 'taskflow_backend_roadmap_v1';
+    const STORAGE_KEY = 'taskflow_backend_roadmap_v2';
     let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 
     function saveState() {
@@ -357,16 +632,26 @@
             <p class="text-white/90 text-sm mt-1">${p.desc}</p>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Konsep Inti &amp; Keterkaitan Mata Kuliah</h3>
-            <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
-              ${p.concepts.map(c => `<li>${c}</li>`).join('')}
-            </ul>
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Diagram Alur / Arsitektur Fase Ini</div>
+            <div class="overflow-x-auto">${p.diagram}</div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Panduan Step-by-Step (Konsep &amp; Keperluan File)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${p.steps.map(s => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                  <div class="font-bold text-sm text-blue-700 dark:text-blue-400">${s.title}</div>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${s.detail}</p>
+                </div>
+              `).join('')}
+            </div>
           </div>
 
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Checklist Target Implementasi</h3>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Checklist Verifikasi Progres</h3>
               <span id="phase-pct-${p.id}" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">0/4</span>
             </div>
             <div class="space-y-2.5">
@@ -405,7 +690,7 @@
       const pct = totalTasks ? Math.round((totalDone / totalTasks) * 100) : 0;
       document.getElementById('sidebar-progress-pct').textContent = pct + '%';
       document.getElementById('sidebar-progress-bar').style.width = pct + '%';
-      document.getElementById('sidebar-progress-count').textContent = `${totalDone} dari ${totalTasks} tugas selesai`;
+      document.getElementById('sidebar-progress-count').textContent = `${totalDone} dari ${totalTasks} langkah selesai`;
       document.getElementById('header-progress-text').textContent = `${pct}% Selesai`;
     }
 
@@ -454,9 +739,9 @@
         if (p.title.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term)) {
           matches.push({ tab: p.id, title: p.title, desc: p.desc });
         }
-        p.tasks.forEach(t => {
-          if (t.text.toLowerCase().includes(term)) {
-            matches.push({ tab: p.id, title: p.badge, desc: t.text });
+        p.steps.forEach(s => {
+          if (s.title.toLowerCase().includes(term) || s.detail.toLowerCase().includes(term)) {
+            matches.push({ tab: p.id, title: s.title, desc: s.detail.replace(/<[^>]*>/g, '') });
           }
         });
       });
@@ -465,7 +750,7 @@
         ? matches.map(m => `
             <button onclick="switchTab('${m.tab}'); closeSearch();" class="w-full text-left p-3 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800 transition">
               <div class="font-bold text-xs text-blue-600 dark:text-blue-400">${m.title}</div>
-              <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${m.desc}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-2">${m.desc}</div>
             </button>
           `).join('')
         : '<div class="text-xs text-slate-500 p-2">Tidak ditemukan topik yang cocok.</div>';
@@ -484,12 +769,12 @@
       const offset = (page - 1) * limit;
 
       document.getElementById('sim-output').textContent =
-`// Query SQL yang dijalankan backend:
+`-- Sintaks SQL yang dijalankan di Repository:
 SELECT * FROM tasks
 ORDER BY created_at DESC
 LIMIT ${limit} OFFSET ${offset};
 
-// Response JSON Metadata:
+-- Metadata JSON yang dikirim ke Frontend:
 {
   "page": ${page},
   "limit": ${limit},
@@ -497,6 +782,20 @@ LIMIT ${limit} OFFSET ${offset};
   "totalPages": ${totalPages},
   "hasNextPage": ${page < totalPages}
 }`;
+    }
+
+    const httpCases = {
+      200: '<b>200 OK</b> — Permintaan berhasil (dipakai untuk GET list/detail, PATCH update, atau DELETE yang mengembalikan pesan sukses).',
+      201: '<b>201 Created</b> — Data baru berhasil dibuat di server/database (dipakai untuk POST /api/tasks atau POST /api/auth/register).',
+      400: '<b>400 Bad Request</b> — Input dari client salah atau tidak lengkap (misal validasi Zod gagal karena title kosong).',
+      401: '<b>401 Unauthorized</b> — Client belum login atau token JWT tidak valid / kedaluwarsa.',
+      403: '<b>403 Forbidden</b> — Client sudah login (token valid), tetapi tidak punya izin mengakses data milik pengguna lain.',
+      404: '<b>404 Not Found</b> — Data dengan ID yang diminta tidak ditemukan di database atau URL endpoint tidak ada.',
+      500: '<b>500 Internal Server Error</b> — Terjadi error tak terduga di sisi server (bug kode atau database putus).'
+    };
+
+    function showHttpCase(code) {
+      document.getElementById('http-case-output').innerHTML = httpCases[code] || '';
     }
 
     window.onload = function () {
