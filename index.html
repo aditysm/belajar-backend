@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Belajar Backend — Roadmap Interaktif Project-Based (S1 TI)</title>
+  <title>Belajar Backend — Event Ticketing &amp; Quota Engine (S1 TI)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@
   <!-- Input File Tersembunyi untuk Import JSON -->
   <input type="file" id="import-json-input" accept="application/json" class="hidden" onchange="handleImportJSON(event)" />
 
-  <!-- Top Header (Navbar Rapi & Responsif) -->
+  <!-- Top Header -->
   <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
       <div class="flex items-center gap-2.5 shrink-0">
@@ -68,7 +68,7 @@
         </button>
         <div class="flex items-center gap-2">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-sm shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
           </div>
           <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">Belajar Backend</span>
         </div>
@@ -137,23 +137,23 @@
               <span id="badge-fase0" class="text-[10px] opacity-80">0/4</span>
             </button>
             <button onclick="switchTab('fase1')" id="nav-fase1" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F1</span><span>HTTP, TS &amp; REST CRUD</span></span>
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F1</span><span>Events, Tiers &amp; REST</span></span>
               <span id="badge-fase1" class="text-[10px] opacity-70">0/4</span>
             </button>
             <button onclick="switchTab('fase2')" id="nav-fase2" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F2</span><span>Struktur Data &amp; Algo</span></span>
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F2</span><span>QR Lookup &amp; Algo</span></span>
               <span id="badge-fase2" class="text-[10px] opacity-70">0/4</span>
             </button>
             <button onclick="switchTab('fase3')" id="nav-fase3" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F3</span><span>PostgreSQL, ERD &amp; ACID</span></span>
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F3</span><span>PostgreSQL &amp; Locking</span></span>
               <span id="badge-fase3" class="text-[10px] opacity-70">0/4</span>
             </button>
             <button onclick="switchTab('fase4')" id="nav-fase4" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F4</span><span>Auth JWT &amp; Keamanan</span></span>
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F4</span><span>JWT &amp; RBAC Scanner</span></span>
               <span id="badge-fase4" class="text-[10px] opacity-70">0/4</span>
             </button>
             <button onclick="switchTab('fase5')" id="nav-fase5" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F5</span><span>Ops, Test &amp; Deploy</span></span>
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">F5</span><span>Idempotency &amp; Deploy</span></span>
               <span id="badge-fase5" class="text-[10px] opacity-70">0/4</span>
             </button>
           </nav>
@@ -190,8 +190,8 @@
       <section id="tab-sim" class="tab-section hidden space-y-6">
         <div class="rounded-3xl bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-700 text-white p-6 shadow-lg">
           <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">LABORATORIUM INTERAKTIF</span>
-          <h2 class="text-2xl font-extrabold">Pagination (OFFSET vs Keyset) &amp; Payload Error HTTP</h2>
-          <p class="text-purple-100 text-sm mt-1">Bandingkan efisiensi query database dan lihat standar respons JSON untuk REST API profesional.</p>
+          <h2 class="text-2xl font-extrabold">Pagination Daftar Peserta &amp; Payload Error HTTP</h2>
+          <p class="text-purple-100 text-sm mt-1">Bandingkan efisiensi query daftar peserta/tamu dan standar respons JSON untuk Ticketing API.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -199,16 +199,16 @@
             <h3 class="font-bold text-base">1. Kalkulator Pagination: OFFSET vs Keyset</h3>
             <div class="grid grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-semibold mb-1">Total Data</label>
-                <input type="number" id="sim-total" value="10000" min="0" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+                <label class="block text-xs font-semibold mb-1">Total Peserta</label>
+                <input type="number" id="sim-total" value="5000" min="0" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold mb-1">Halaman (page)</label>
-                <input type="number" id="sim-page" value="50" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+                <input type="number" id="sim-page" value="40" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold mb-1">Limit/Hal</label>
-                <input type="number" id="sim-limit" value="20" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
+                <input type="number" id="sim-limit" value="25" min="1" oninput="calcPagination()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 code-font text-sm" />
               </div>
             </div>
             <div id="sim-warning" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200"></div>
@@ -224,6 +224,7 @@
               <button onclick="showHttpCase(401)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">401 Unauthorized</button>
               <button onclick="showHttpCase(403)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">403 Forbidden</button>
               <button onclick="showHttpCase(404)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">404 Not Found</button>
+              <button onclick="showHttpCase(409)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-200">409 Conflict</button>
               <button onclick="showHttpCase(500)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">500 Server Error</button>
             </div>
             <div id="http-case-output" class="space-y-3">
@@ -237,59 +238,62 @@
       <section id="tab-ref" class="tab-section hidden space-y-6">
         <div class="rounded-3xl bg-gradient-to-r from-amber-600 to-orange-600 text-white p-6 shadow-lg">
           <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">ARSITEKTUR &amp; REFERENSI</span>
-          <h2 class="text-2xl font-extrabold">Struktur Folder Lengkap &amp; Sumber Belajar S1 TI</h2>
-          <p class="text-amber-100 text-sm mt-1">Layered Architecture yang sudah dilengkapi schemas, types, migrations, dan tests.</p>
+          <h2 class="text-2xl font-extrabold">Struktur Folder Ticketing API &amp; Sumber Belajar S1 TI</h2>
+          <p class="text-amber-100 text-sm mt-1">Layered Architecture untuk acara kampus, konser, hingga undangan/check-in pernikahan.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
-            <h3 class="font-bold text-base">Peta Folder TaskFlow API</h3>
-            <pre class="p-4 rounded-2xl bg-slate-900 text-cyan-300 text-xs code-font leading-relaxed overflow-x-auto">taskflow-api/
-├── .env                  # PORT, DATABASE_URL, JWT_SECRET
-├── .env.example          # Template variabel tanpa nilai rahasia
-├── .gitignore            # Abaikan node_modules, dist, .env
-├── package.json          # Library &amp; script (dev, build, start, test)
-├── tsconfig.json         # Aturan ESM/CJS, rootDir, outDir
+            <h3 class="font-bold text-base">Peta Folder ticketing-api</h3>
+            <pre class="p-4 rounded-2xl bg-slate-900 text-cyan-300 text-xs code-font leading-relaxed overflow-x-auto">ticketing-api/
+├── .env                    # PORT, DATABASE_URL, JWT_SECRET
+├── .env.example            # Template variabel tanpa nilai rahasia
+├── .gitignore              # Abaikan node_modules, dist, .env
+├── package.json            # Library &amp; script (dev, build, start, test)
+├── tsconfig.json           # Aturan ESM/CJS, rootDir, outDir
 ├── migrations/
-│   ├── 001_init.sql      # Skema users, projects, tasks + FK cascade
-│   └── 002_indexes.sql   # Composite index B-Tree
+│   ├── 001_init.sql        # users, events, ticket_tiers, bookings
+│   └── 002_indexes.sql     # Unique ticket_code_hash &amp; composite index
 ├── tests/
-│   ├── pagination.test.ts# Unit test utilitas pagination
-│   └── tasks.api.test.ts # Integration test Supertest + Vitest
+│   ├── quota.lock.test.ts  # Uji race condition kuota sisa 1
+│   └── checkin.api.test.ts # Integration test Supertest + Vitest
 └── src/
     ├── config/
-    │   └── database.ts   # Connection pool PostgreSQL
+    │   └── database.ts     # Connection pool PostgreSQL
     ├── types/
-    │   └── task.types.ts # Kontrak DTO &amp; tipe Express Request
+    │   └── event.types.ts  # DTO Event, Tier, Booking, Role
     ├── schemas/
-    │   └── task.schema.ts# Skema validasi Zod
+    │   └── event.schema.ts # Skema validasi Zod
     ├── middlewares/
-    │   ├── auth.ts       # Verifikasi JWT + tempel req.userId
-    │   ├── logger.ts     # Structured logging (Pino/Winston)
-    │   └── error.ts      # Global error handler berformat standar
+    │   ├── auth.ts         # Verifikasi JWT + requireRole()
+    │   ├── idempotency.ts  # Cek header Idempotency-Key
+    │   ├── logger.ts       # Structured logging (Pino/Winston)
+    │   └── error.ts        # Global error handler standar
     ├── routes/
-    │   ├── auth.route.ts # /api/auth/*
-    │   ├── task.route.ts # /api/tasks/*
+    │   ├── auth.route.ts   # /api/auth/*
+    │   ├── event.route.ts  # /api/events/* &amp; /tiers
+    │   ├── booking.route.ts# /api/bookings/* &amp; /check-in
     │   └── health.route.ts # GET /health
     ├── controllers/
-    │   ├── auth.ctrl.ts  # Handle HTTP auth
-    │   └── task.ctrl.ts  # Handle HTTP task
+    │   ├── event.ctrl.ts   # Handle HTTP event &amp; tier
+    │   └── booking.ctrl.ts # Handle pemesanan &amp; scan QR
     ├── services/
-    │   ├── auth.svc.ts   # Hashing bcrypt, JWT &amp; refresh token
-    │   └── task.svc.ts   # Logika bisnis, cek kepemilikan (403)
+    │   ├── event.svc.ts    # Logika acara &amp; kuota
+    │   └── booking.svc.ts  # Transaction FOR UPDATE &amp; check-in
     ├── repositories/
-    │   └── task.repo.ts  # Query SQL parameterized ($1, $2)
+    │   └── booking.repo.ts # Query SQL parameterized ($1, $2)
     ├── utils/
-    │   └── pagination.ts # OFFSET &amp; Keyset cursor helper
-    └── app.ts            # Entry point Express + Helmet + CORS</pre>
+    │   ├── qrToken.ts      # Generator &amp; hash kode tiket unik
+    │   └── pagination.ts   # OFFSET &amp; Keyset cursor helper
+    └── app.ts              # Entry point Express + Helmet + CORS</pre>
           </div>
           <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
             <h3 class="font-bold text-base">Daftar Referensi Wajib</h3>
             <ul class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              <li><b>SQL &amp; Database Internals:</b> <i>Use The Index, Luke</i> (cara kerja B-Tree index &amp; query plan) serta dokumentasi resmi PostgreSQL bagian <i>MVCC</i> dan <i>EXPLAIN ANALYZE</i>.</li>
-              <li><b>API &amp; Arsitektur:</b> <i>REST API Tutorial</i> (desain resource &amp; HTTP status code) serta <i>MDN Web Docs</i> bagian HTTP headers, CORS, dan idempotency.</li>
-              <li><b>Keamanan:</b> <i>OWASP API Security Top 10</i> (wajib dibaca pada Fase 4–5 untuk mencegah Broken Object Level Authorization).</li>
-              <li><b>Testing &amp; Observability:</b> Dokumentasi resmi <i>Vitest</i> + <i>Supertest</i> untuk integration test endpoint Express, serta konsep <i>structured logging</i> dengan Pino/Winston.</li>
+              <li><b>SQL &amp; Concurrency:</b> <i>Use The Index, Luke</i> (B-Tree index &amp; query plan) serta dokumentasi resmi PostgreSQL bagian <i>Explicit Locking</i> (<code>SELECT ... FOR UPDATE</code>), <i>MVCC</i>, dan <i>EXPLAIN ANALYZE</i>.</li>
+              <li><b>API &amp; Arsitektur:</b> <i>REST API Tutorial</i> (desain resource &amp; status code 409 Conflict) serta <i>MDN Web Docs</i> bagian HTTP headers, CORS, dan idempotency.</li>
+              <li><b>Keamanan:</b> <i>OWASP API Security Top 10</i> (pencegahan Broken Object &amp; Function Level Authorization untuk role organizer/scanner/participant).</li>
+              <li><b>Testing &amp; Observability:</b> Dokumentasi resmi <i>Vitest</i> + <i>Supertest</i> untuk uji paralel/konkurensi endpoint Express, serta <i>structured logging</i> dengan Pino/Winston.</li>
               <li><b>Tools Utama:</b> Node.js LTS (nodejs.org), Git (git-scm.com), PostgreSQL (postgresql.org), dan Bruno/Postman.</li>
             </ul>
           </div>
@@ -304,9 +308,9 @@
         id: 'fase0',
         badge: 'FASE 0 • PERSIAPAN LINGKUNGAN',
         title: 'Setup Tools, PATH/ENV & ESM vs CommonJS',
-        desc: 'Persiapan mesin pengembangan yang bersih agar tidak terjebak error tooling saat mulai menulis TypeScript.',
+        desc: 'Persiapan mesin pengembangan untuk Event Ticketing & Quota Engine agar siap dipakai untuk acara kampus, konser, maupun pernikahan.',
         gradient: 'from-slate-800 via-slate-700 to-blue-900',
-        transition: 'Awal proyek: menyiapkan folder taskflow-api, package.json, tsconfig.json, dan file .env.',
+        transition: 'Awal proyek: menyiapkan folder ticketing-api, package.json, tsconfig.json, dan file .env.',
         csTheory: '<b>Tooling &amp; Runtime:</b> Pahami perbedaan <b>ESM</b> (<code>import/export</code>, set <code>"type": "module"</code>) vs <b>CommonJS</b> (<code>require()</code>). Di <code>tsconfig.json</code>, atur <code>rootDir: "./src"</code>, <code>outDir: "./dist"</code>, dan <code>moduleResolution</code> yang selaras dengan target Node.js Anda agar tidak muncul error import saat build.',
         diagram: `
           <svg viewBox="0 0 640 110" class="w-full max-w-2xl h-auto mx-auto">
@@ -333,10 +337,10 @@
         steps: [
           { title: '1. Unduh & Install Software', detail: 'Install Node.js LTS (nodejs.org), Git (git-scm.com), PostgreSQL (postgresql.org), dan Bruno/Postman. Catat password superuser postgres saat instalasi.' },
           { title: '2. Verifikasi PATH di Terminal', detail: 'Jalankan node -v, npm -v, dan git --version. Jika tidak dikenali di Windows, tambahkan folder Node.js ke System Environment Variables -> Path.' },
-          { title: '3. Inisialisasi NPM & TypeScript', detail: 'Di folder taskflow-api, jalankan npm init -y, install express, dotenv, cors, helmet, zod, serta devDependencies typescript, tsx, @types/node, @types/express, lalu npx tsc --init.' },
+          { title: '3. Inisialisasi NPM & TypeScript', detail: 'Di folder ticketing-api, jalankan npm init -y, install express, dotenv, cors, helmet, zod, serta devDependencies typescript, tsx, @types/node, @types/express, lalu npx tsc --init.' },
           { title: '4. Konfigurasi .env & .gitignore', detail: 'Buat .env (PORT, DATABASE_URL, JWT_SECRET, JWT_REFRESH_SECRET) dan .env.example tanpa nilai rahasia. Masukkan node_modules, dist, dan .env ke .gitignore.' }
         ],
-        milestone: 'Folder proyek memiliki struktur src/, schemas/, types/, migrations/, tests/ dan script dev berjalan tanpa error.',
+        milestone: 'Folder ticketing-api memiliki struktur src/, schemas/, types/, migrations/, tests/ dan script dev berjalan tanpa error.',
         tasks: [
           { id: 'f0-t1', text: 'Node.js LTS, Git, PostgreSQL, dan Bruno/Postman terpasang.' },
           { id: 'f0-t2', text: 'node -v, npm -v, dan git --version berjalan di terminal.' },
@@ -347,21 +351,21 @@
       {
         id: 'fase1',
         badge: 'FASE 1 • MINGGU 1–2',
-        title: 'Fundamental HTTP, TypeScript & REST CRUD',
-        desc: 'Membangun endpoint CRUD awal dengan kontrak data konsisten dan pemisahan layer yang rapi.',
+        title: 'Events, Ticket Tiers & REST CRUD',
+        desc: 'Membangun endpoint inti manajemen acara (kampus, konser, pernikahan), kategori tiket/tamu, dan pendaftaran peserta.',
         gradient: 'from-blue-700 via-blue-600 to-indigo-700',
-        transition: 'Kontrak DTO Task: { id, projectId, userId, title, status, priority, deadline, createdAt }.',
-        csTheory: '<b>Jaringan Komputer:</b> Pahami alur DNS lookup, TCP 3-way handshake, TLS, HTTP keep-alive, header (Content-Type, Cache-Control, ETag), serta konsep <b>idempotency</b> (GET/PUT/DELETE aman di-retry tanpa membuat data ganda).',
+        transition: 'Kontrak DTO awal: Event { id, organizerId, title, venue, startAt }, TicketTier { id, eventId, name, price, quotaTotal, quotaRemaining }, Booking { id, tierId, userId, guestName, ticketCodeHash, status, checkedInAt }.',
+        csTheory: '<b>Jaringan Komputer:</b> Pahami alur DNS lookup, TCP 3-way handshake, TLS, HTTP keep-alive, header (Content-Type, Cache-Control, ETag), serta konsep <b>idempotency</b> — penting agar jika tombol "Pesan Tiket" terklik dua kali saat sinyal buruk, kuota tidak terpotong ganda.',
         diagram: `
           <svg viewBox="0 0 640 110" class="w-full max-w-2xl h-auto mx-auto">
             <rect x="10" y="26" width="110" height="58" rx="12" fill="#0ea5e9"/>
-            <text x="65" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Client</text>
-            <text x="65" y="68" font-size="9" fill="#e0f2fe" text-anchor="middle">HTTP Request</text>
+            <text x="65" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Client / Web</text>
+            <text x="65" y="68" font-size="9" fill="#e0f2fe" text-anchor="middle">Form / Scanner</text>
             <line x1="120" y1="55" x2="155" y2="55" stroke="#64748b" stroke-width="2.5"/>
             <polygon points="155,50 165,55 155,60" fill="#64748b"/>
             <rect x="165" y="26" width="110" height="58" rx="12" fill="#2563eb"/>
             <text x="220" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Route</text>
-            <text x="220" y="68" font-size="9" fill="#dbeafe" text-anchor="middle">Endpoint</text>
+            <text x="220" y="68" font-size="9" fill="#dbeafe" text-anchor="middle">/events /bookings</text>
             <line x1="275" y1="55" x2="310" y2="55" stroke="#64748b" stroke-width="2.5"/>
             <polygon points="310,50 320,55 310,60" fill="#64748b"/>
             <rect x="320" y="26" width="120" height="58" rx="12" fill="#4f46e5"/>
@@ -371,170 +375,177 @@
             <polygon points="475,50 485,55 475,60" fill="#64748b"/>
             <rect x="485" y="26" width="140" height="58" rx="12" fill="#059669"/>
             <text x="555" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Service</text>
-            <text x="555" y="68" font-size="9" fill="#d1fae5" text-anchor="middle">Logika Bisnis</text>
+            <text x="555" y="68" font-size="9" fill="#d1fae5" text-anchor="middle">Kuota &amp; Tiket</text>
           </svg>
         `,
         steps: [
-          { title: '1. src/types/task.types.ts & src/schemas/task.schema.ts', detail: 'Definisikan tipe Task (id, projectId, userId, title, status, priority, deadline, createdAt) dan skema validasi Zod untuk create/update task.' },
-          { title: '2. src/app.ts & Global Error Handler', detail: 'Pasang express.json(), cors(), helmet(), route /health, route /api/tasks, dan middleware error paling bawah dengan format JSON standar.' },
-          { title: '3. src/routes/task.route.ts & controllers/task.ctrl.ts', detail: 'Petakan GET /, GET /:id, POST /, PATCH /:id, DELETE /:id ke controller yang mengembalikan status code HTTP yang tepat.' },
-          { title: '4. src/services/task.svc.ts (In-Memory)', detail: 'Simpan data sementara dengan tipe Task yang konsisten agar migrasi ke PostgreSQL di Fase 3 tidak mengubah kontrak API.' }
+          { title: '1. src/types/event.types.ts & schemas/event.schema.ts', detail: 'Definisikan tipe Event, TicketTier (misal Reguler/VIP/Panitia/Tamu Keluarga), dan Booking. Validasi input harga >= 0 dan kuota > 0 dengan Zod.' },
+          { title: '2. src/app.ts & Global Error Handler', detail: 'Pasang express.json(), cors(), helmet(), GET /health, route /api/events dan /api/bookings, serta global error handler berformat standar.' },
+          { title: '3. Route & Controller Events/Tiers', detail: 'Buat GET /api/events, POST /api/events, POST /api/events/:eventId/tiers, dan POST /api/bookings untuk pemesanan awal.' },
+          { title: '4. src/utils/qrToken.ts', detail: 'Buat helper pembuat kode tiket unik (random token) dan versi hash-nya (SHA-256) yang kelak di-encode menjadi QR Code di ID card atau undangan.' }
         ],
-        milestone: 'CRUD berjalan penuh + collection Postman/Bruno tersimpan di repo.',
+        milestone: 'CRUD Events, Ticket Tiers, dan Bookings berjalan penuh + Postman/Bruno collection tersimpan.',
         tasks: [
-          { id: 'f1-t1', text: 'Endpoint GET /health dan CRUD /api/tasks berfungsi.' },
-          { id: 'f1-t2', text: 'Validasi Zod menolak input salah dengan 400 Bad Request.' },
-          { id: 'f1-t3', text: 'Global Error Handler mengembalikan error.code, message, requestId.' },
-          { id: 'f1-t4', text: 'Postman/Bruno collection tersimpan.' }
+          { id: 'f1-t1', text: 'Endpoint GET /health, CRUD /api/events dan /tiers berfungsi.' },
+          { id: 'f1-t2', text: 'Validasi Zod menolak kuota negatif atau email tidak valid (400).' },
+          { id: 'f1-t3', text: 'POST /api/bookings menghasilkan ticketCodeHash unik.' },
+          { id: 'f1-t4', text: 'Postman/Bruno collection tersimpan di repository.' }
         ]
       },
       {
         id: 'fase2',
         badge: 'FASE 2 • MINGGU 3–4',
-        title: 'Struktur Data, Kompleksitas & Algoritma',
-        desc: 'Menerapkan analisis Big-O ruang & waktu secara jujur pada pencarian, filter, sorting, dan pagination.',
+        title: 'QR Lookup O(1), Filtering & Pagination Peserta',
+        desc: 'Memastikan proses scan check-in di pintu masuk terasa instan sekaligus menjaga efisiensi daftar peserta.',
         gradient: 'from-indigo-700 via-blue-600 to-cyan-600',
-        transition: 'Kontrak tetap sama (Task); internal storage beralih dari Array ke Map<string, Task> sebelum diganti SQL di Fase 3.',
-        csTheory: '<b>Analisis Algoritma:</b> Mengganti Array ke <b>Map</b> membuat lookup by ID menjadi <b>O(1)</b>. Namun perlu dipahami secara jujur: <b>filtering</b> multi-kriteria tetap memindai entri yang relevan <b>O(n)</b>, dan <b>sorting</b> tetap <b>O(n log n)</b>. Bandingkan juga <b>OFFSET pagination</b> vs <b>Keyset/Cursor pagination</b>.',
+        transition: 'Kontrak tetap sama; penyimpanan in-memory beralih ke Map<string, Booking> yang di-index oleh ticketCodeHash.',
+        csTheory: '<b>Analisis Algoritma:</b> Menggunakan <b>Hash Map</b> (<code>ticketCodeHash &rarr; Booking</code>) membuat validasi scan QR di pintu masuk berjalan dalam <b>O(1)</b>. Namun perlu jujur: <b>filtering</b> peserta per kategori/status check-in tetap <b>O(n)</b>, dan <b>sorting</b> berdasarkan nama atau waktu daftar tetap <b>O(n log n)</b>.',
         diagram: `
           <svg viewBox="0 0 640 110" class="w-full max-w-2xl h-auto mx-auto">
             <rect x="20" y="16" width="270" height="78" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
-            <text x="155" y="40" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">Lookup Array: O(n)</text>
-            <text x="155" y="60" font-size="10" fill="#7f1d1d" text-anchor="middle">Scan linear 0..n setiap cari ID</text>
-            <text x="155" y="76" font-size="9" fill="#991b1b" text-anchor="middle">Filter O(n) | Sort O(n log n)</text>
+            <text x="155" y="40" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">Scan Linear Array: O(n)</text>
+            <text x="155" y="60" font-size="10" fill="#7f1d1d" text-anchor="middle">Cek 1 per 1 dari 2.000 peserta</text>
+            <text x="155" y="76" font-size="9" fill="#991b1b" text-anchor="middle">Antrean pintu masuk melambat</text>
             <text x="320" y="60" font-size="18" font-weight="bold" fill="#2563eb" text-anchor="middle">&rarr;</text>
             <rect x="350" y="16" width="270" height="78" rx="14" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
-            <text x="485" y="40" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Lookup Map: O(1)</text>
-            <text x="485" y="60" font-size="10" fill="#064e3b" text-anchor="middle">Akses langsung key = task.id</text>
-            <text x="485" y="76" font-size="9" fill="#065f46" text-anchor="middle">Filter tetap O(n) | Sort tetap O(n log n)</text>
+            <text x="485" y="40" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Lookup Hash Map: O(1)</text>
+            <text x="485" y="60" font-size="10" fill="#064e3b" text-anchor="middle">Langsung menuju key = ticketCodeHash</text>
+            <text x="485" y="76" font-size="9" fill="#065f46" text-anchor="middle">Filter tetap O(n) | Sort O(n log n)</text>
           </svg>
         `,
         steps: [
-          { title: '1. Refactor Lookup ke Map<string, Task>', detail: 'Gunakan Map untuk getById, update, dan delete agar akses per ID konstan O(1).' },
-          { title: '2. Filtering Multi-Kriteria', detail: 'Terima ?status=done&priority=high&deadlineBefore=... dan pindai entri Map secara efisien.' },
-          { title: '3. Sorting Dinamis (O(n log n))', detail: 'Gunakan komparator kustom untuk ?sortBy=deadline|priority&order=asc|desc.' },
-          { title: '4. src/utils/pagination.ts (Validasi Edge-Case)', detail: 'Tangani input ekstrem seperti page=0, page negatif, atau limit=500 (batasi max limit misal 100).' }
+          { title: '1. Map<string, Booking> untuk Check-In', detail: 'Gunakan ticketCodeHash sebagai key pada Map agar endpoint POST /api/bookings/check-in langsung menemukan tiket dalam O(1).' },
+          { title: '2. State Check-In & Anti Duplikat', detail: 'Jika booking.status sudah CHECKED_IN, kembalikan status 409 Conflict agar 1 tiket QR tidak bisa dipakai masuk 2 orang.' },
+          { title: '3. Filtering & Sorting Daftar Peserta', detail: 'Terima query ?tierId=...&status=CONFIRMED|CHECKED_IN&sortBy=guestName&order=asc untuk dashboard panitia.' },
+          { title: '4. src/utils/pagination.ts (Edge-Case)', detail: 'Batasi max limit (misal 100) dan tangani input ekstrem seperti page=0 atau limit=500 agar respons panitia tetap ringan.' }
         ],
-        milestone: 'Filter + sort + pagination lolos uji edge-case (page=0, limit=500).',
+        milestone: 'Endpoint check-in menolak tiket ganda (409) + filter/sort/pagination lolos uji edge-case.',
         tasks: [
-          { id: 'f2-t1', text: 'Penyimpanan in-memory memakai Map<string, Task>.' },
-          { id: 'f2-t2', text: 'Filter status & priority berjalan baik.' },
-          { id: 'f2-t3', text: 'Sorting dinamis deadline/priority berjalan baik.' },
+          { id: 'f2-t1', text: 'Lookup kode tiket memakai Map<string, Booking> O(1).' },
+          { id: 'f2-t2', text: 'Scan ulang tiket yang sudah masuk mengembalikan 409 Conflict.' },
+          { id: 'f2-t3', text: 'Filter per tier/status dan sorting peserta berjalan.' },
           { id: 'f2-t4', text: 'Edge-case pagination (page=0, limit=500) tertangani aman.' }
         ]
       },
       {
         id: 'fase3',
         badge: 'FASE 3 • MINGGU 5–6',
-        title: 'PostgreSQL, ERD, Normalisasi & ACID',
-        desc: 'Migrasi permanen dari Map in-memory ke PostgreSQL dengan integritas referensial yang lengkap.',
+        title: 'PostgreSQL, ERD 4 Tabel & Row-Level Locking',
+        desc: 'Menangani masalah klasik dunia nyata: mencegah overbooking saat sisa kuota 1 tiket diperebutkan banyak orang bersamaan.',
         gradient: 'from-cyan-700 via-teal-600 to-emerald-600',
-        transition: 'Migrasi dari Map ke tabel tasks (PK id, FK project_id, FK user_id, title, status, priority, deadline, created_at) dengan ON DELETE CASCADE.',
-        csTheory: '<b>Basis Data Lanjutan &amp; OS:</b> Terapkan <b>Normalisasi (1NF–3NF)</b>, <b>ACID</b> &amp; isolation level untuk mencegah <b>race condition</b> saat 2 request mengubah status bersamaan, kenali <b>N+1 query problem</b>, dan pahami kapan <b>composite B-Tree index</b> dipakai vs diabaikan oleh PostgreSQL.',
+        transition: 'Migrasi dari Map in-memory ke 4 tabel relasional: users, events, ticket_tiers, bookings dengan ON DELETE CASCADE.',
+        csTheory: '<b>Basis Data Lanjutan &amp; OS (Nilai Jual Utama):</b> Saat kuota sisa 1 dan 5 orang menekan "Pesan" bersamaan, tanpa penguncian akan terjadi <b>race condition (overbooking)</b>. Solusinya: bungkus dalam <b>Transaction (BEGIN..COMMIT)</b>, kunci baris dengan <code>SELECT quota_remaining FROM ticket_tiers WHERE id = $1 FOR UPDATE</code>, dan pasang constraint <code>CHECK (quota_remaining &gt;= 0)</code>.',
         diagram: `
-          <svg viewBox="0 0 640 140" class="w-full max-w-2xl h-auto mx-auto">
-            <rect x="10" y="18" width="165" height="104" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-            <text x="92" y="38" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">users</text>
-            <text x="22" y="56" font-size="9" fill="#fff">PK id (UUID)</text>
-            <text x="22" y="72" font-size="9" fill="#cbd5e1">email (UNIQUE)</text>
-            <text x="22" y="88" font-size="9" fill="#cbd5e1">password_hash</text>
-            <text x="22" y="104" font-size="9" fill="#94a3b8">created_at</text>
+          <svg viewBox="0 0 640 148" class="w-full max-w-2xl h-auto mx-auto">
+            <rect x="6" y="18" width="132" height="108" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="72" y="38" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">users</text>
+            <text x="16" y="56" font-size="8.5" fill="#fff">PK id (UUID)</text>
+            <text x="16" y="72" font-size="8.5" fill="#cbd5e1">email (UNIQUE)</text>
+            <text x="16" y="88" font-size="8.5" fill="#cbd5e1">password_hash</text>
+            <text x="16" y="104" font-size="8.5" fill="#fde047">role (ENUM)</text>
 
-            <line x1="175" y1="70" x2="235" y2="70" stroke="#94a3b8" stroke-width="2"/>
-            <text x="205" y="56" font-size="8" font-weight="bold" fill="#64748b" text-anchor="middle">1 : (0,N)</text>
-            <text x="205" y="84" font-size="7" fill="#94a3b8" text-anchor="middle">CASCADE</text>
+            <line x1="138" y1="72" x2="170" y2="72" stroke="#94a3b8" stroke-width="2"/>
+            <text x="154" y="60" font-size="7.5" font-weight="bold" fill="#64748b" text-anchor="middle">1:(0,N)</text>
 
-            <rect x="235" y="18" width="165" height="104" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-            <text x="317" y="38" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">projects</text>
-            <text x="247" y="56" font-size="9" fill="#fff">PK id (UUID)</text>
-            <text x="247" y="72" font-size="9" fill="#fde047">FK user_id (NOT NULL)</text>
-            <text x="247" y="88" font-size="9" fill="#cbd5e1">name (VARCHAR)</text>
-            <text x="247" y="104" font-size="9" fill="#94a3b8">created_at</text>
+            <rect x="170" y="18" width="135" height="108" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+            <text x="237" y="38" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">events</text>
+            <text x="180" y="56" font-size="8.5" fill="#fff">PK id (UUID)</text>
+            <text x="180" y="72" font-size="8.5" fill="#fde047">FK organizer_id</text>
+            <text x="180" y="88" font-size="8.5" fill="#cbd5e1">title, venue</text>
+            <text x="180" y="104" font-size="8.5" fill="#94a3b8">start_at</text>
 
-            <line x1="400" y1="70" x2="460" y2="70" stroke="#94a3b8" stroke-width="2"/>
-            <text x="430" y="56" font-size="8" font-weight="bold" fill="#64748b" text-anchor="middle">1 : (0,N)</text>
-            <text x="430" y="84" font-size="7" fill="#94a3b8" text-anchor="middle">CASCADE</text>
+            <line x1="305" y1="72" x2="337" y2="72" stroke="#94a3b8" stroke-width="2"/>
+            <text x="321" y="60" font-size="7.5" font-weight="bold" fill="#64748b" text-anchor="middle">1:(0,N)</text>
 
-            <rect x="460" y="18" width="170" height="104" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-            <text x="545" y="38" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">tasks</text>
-            <text x="472" y="54" font-size="9" fill="#fff">PK id (UUID)</text>
-            <text x="472" y="68" font-size="9" fill="#fde047">FK project_id, FK user_id</text>
-            <text x="472" y="82" font-size="9" fill="#cbd5e1">title, status, priority</text>
-            <text x="472" y="96" font-size="9" fill="#cbd5e1">deadline (TIMESTAMPTZ)</text>
-            <text x="472" y="110" font-size="9" fill="#94a3b8">created_at</text>
+            <rect x="337" y="18" width="140" height="108" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="407" y="38" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">ticket_tiers</text>
+            <text x="347" y="56" font-size="8.5" fill="#fff">PK id (UUID)</text>
+            <text x="347" y="72" font-size="8.5" fill="#fde047">FK event_id</text>
+            <text x="347" y="88" font-size="8.5" fill="#cbd5e1">name, price</text>
+            <text x="347" y="104" font-size="8.5" fill="#fb923c">quota_remaining &gt;= 0</text>
+
+            <line x1="477" y1="72" x2="504" y2="72" stroke="#94a3b8" stroke-width="2"/>
+            <text x="490" y="60" font-size="7.5" font-weight="bold" fill="#64748b" text-anchor="middle">1:(0,N)</text>
+
+            <rect x="504" y="18" width="130" height="108" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+            <text x="569" y="38" font-size="11" font-weight="bold" fill="#a78bfa" text-anchor="middle">bookings</text>
+            <text x="513" y="56" font-size="8.5" fill="#fff">PK id (UUID)</text>
+            <text x="513" y="72" font-size="8.5" fill="#fde047">FK tier_id, user_id</text>
+            <text x="513" y="88" font-size="8.5" fill="#cbd5e1">ticket_code_hash (UQ)</text>
+            <text x="513" y="104" font-size="8.5" fill="#94a3b8">status, checked_in_at</text>
           </svg>
         `,
         steps: [
-          { title: '1. migrations/001_init.sql', detail: 'Tulis DDL untuk users, projects, tasks lengkap dengan FK ON DELETE CASCADE serta aturan NOT NULL dan CHECK constraint.' },
+          { title: '1. migrations/001_init.sql', detail: 'Tulis DDL untuk 4 tabel dengan FK ON DELETE CASCADE, UNIQUE(ticket_code_hash), serta CHECK (quota_remaining >= 0).' },
           { title: '2. src/config/database.ts', detail: 'Buat PostgreSQL Connection Pool memakai driver pg dan variabel DATABASE_URL dari .env.' },
-          { title: '3. src/repositories/task.repo.ts', detail: 'Gunakan parameterized query ($1, $2) untuk mencegah SQL Injection dan buat 1 query JOIN agregasi (misal jumlah tugas per status per proyek).' },
-          { title: '4. migrations/002_indexes.sql', detail: 'Buat composite index pada (project_id, status) dan jalankan EXPLAIN ANALYZE untuk memverifikasi Index Scan.' }
+          { title: '3. Transaction Locking di booking.repo.ts', detail: 'Jalankan BEGIN -> SELECT ... FOR UPDATE -> cek quota_remaining > 0 -> UPDATE quota_remaining - 1 -> INSERT booking -> COMMIT (atau ROLLBACK jika gagal).' },
+          { title: '4. migrations/002_indexes.sql & Query Agregasi', detail: 'Tambahkan composite index pada (tier_id, status) dan buat 1 query JOIN untuk rekap total tiket terjual & sudah check-in per acara.' }
         ],
-        milestone: 'Schema SQL + seed data + 1 query JOIN agregasi berjalan di PostgreSQL.',
+        milestone: 'Schema SQL + seed data + transaksi FOR UPDATE terbukti bebas overbooking + 1 query JOIN rekap acara.',
         tasks: [
-          { id: 'f3-t1', text: 'migrations/001_init.sql dengan ON DELETE CASCADE dijalankan.' },
-          { id: 'f3-t2', text: 'Connection pool di database.ts terhubung.' },
-          { id: 'f3-t3', text: 'Repository memakai parameterized query & bebas N+1.' },
-          { id: 'f3-t4', text: 'EXPLAIN ANALYZE membuktikan composite index terpakai.' }
+          { id: 'f3-t1', text: 'migrations/001_init.sql (4 tabel + CHECK quota >= 0) berjalan.' },
+          { id: 'f3-t2', text: 'Transaksi SELECT ... FOR UPDATE memotong kuota dengan aman.' },
+          { id: 'f3-t3', text: 'Query JOIN rekap total terjual vs sudah check-in berjalan.' },
+          { id: 'f3-t4', text: 'EXPLAIN ANALYZE membuktikan index ticket_code_hash terpakai.' }
         ]
       },
       {
         id: 'fase4',
         badge: 'FASE 4 • MINGGU 7–8',
-        title: 'Autentikasi JWT, Refresh Token & Keamanan',
-        desc: 'Proteksi penuh dengan hashing, token berumur pendek, revocation/logout, dan otorisasi lintas-user.',
+        title: 'JWT, Refresh Token & RBAC (Organizer / Scanner / Participant)',
+        desc: 'Memisahkan hak akses panitia inti, petugas scanner pintu masuk, dan pembeli tiket.',
         gradient: 'from-violet-700 via-purple-600 to-indigo-700',
-        transition: 'Seluruh route /api/tasks wajib melewati verifyToken dan memfilter data berdasarkan req.userId.',
-        csTheory: '<b>Keamanan API (OWASP):</b> Access Token JWT harus berumur pendek (misal 15 menit) dan dipasangkan dengan <b>Refresh Token</b> serta mekanisme <b>logout/revocation</b>. Hindari menyimpan JWT sensitif di <code>localStorage</code> frontend karena rentan serangan <b>XSS</b>; lebih aman gunakan <code>HttpOnly; Secure; SameSite</code> cookie.',
+        transition: 'Setiap endpoint dilindungi verifyToken dan requireRole(...) sesuai peran pengguna.',
+        csTheory: '<b>Keamanan API (OWASP):</b> Terapkan prinsip <i>Least Privilege</i> lewat RBAC: role <code>scanner</code> hanya boleh memindai tiket (check-in) dan tidak boleh menghapus acara atau mengubah harga. Access Token JWT berumur pendek (15m) dipasangkan dengan Refresh Token di <code>HttpOnly; Secure; SameSite</code> cookie.',
         diagram: `
           <svg viewBox="0 0 640 110" class="w-full max-w-2xl h-auto mx-auto">
-            <rect x="15" y="26" width="130" height="58" rx="12" fill="#7c3aed"/>
-            <text x="80" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1. Register</text>
-            <text x="80" y="68" font-size="9" fill="#ede9fe" text-anchor="middle">bcrypt hash</text>
-            <line x1="145" y1="55" x2="180" y2="55" stroke="#64748b" stroke-width="2.5"/>
-            <polygon points="180,50 190,55 180,60" fill="#64748b"/>
-            <rect x="190" y="26" width="130" height="58" rx="12" fill="#2563eb"/>
-            <text x="255" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2. Login</text>
-            <text x="255" y="68" font-size="9" fill="#dbeafe" text-anchor="middle">Access + Refresh</text>
-            <line x1="320" y1="55" x2="355" y2="55" stroke="#64748b" stroke-width="2.5"/>
-            <polygon points="355,50 365,55 355,60" fill="#64748b"/>
-            <rect x="365" y="26" width="120" height="58" rx="12" fill="#059669"/>
-            <text x="425" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3. Auth Check</text>
-            <text x="425" y="68" font-size="9" fill="#d1fae5" text-anchor="middle">401 / 403</text>
-            <line x1="485" y1="55" x2="515" y2="55" stroke="#64748b" stroke-width="2.5"/>
-            <polygon points="515,50 525,55 515,60" fill="#64748b"/>
-            <rect x="525" y="26" width="100" height="58" rx="12" fill="#d97706"/>
-            <text x="575" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4. Logout</text>
-            <text x="575" y="68" font-size="9" fill="#fef3c7" text-anchor="middle">Revoke Token</text>
+            <rect x="15" y="26" width="135" height="58" rx="12" fill="#7c3aed"/>
+            <text x="82" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">organizer</text>
+            <text x="82" y="68" font-size="9" fill="#ede9fe" text-anchor="middle">Kelola Event &amp; Tier</text>
+            <line x1="150" y1="55" x2="185" y2="55" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="185,50 195,55 185,60" fill="#64748b"/>
+            <rect x="195" y="26" width="135" height="58" rx="12" fill="#2563eb"/>
+            <text x="262" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">scanner</text>
+            <text x="262" y="68" font-size="9" fill="#dbeafe" text-anchor="middle">Hanya Check-In QR</text>
+            <line x1="330" y1="55" x2="365" y2="55" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="365,50 375,55 365,60" fill="#64748b"/>
+            <rect x="375" y="26" width="130" height="58" rx="12" fill="#059669"/>
+            <text x="440" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">participant</text>
+            <text x="440" y="68" font-size="9" fill="#d1fae5" text-anchor="middle">Pesan &amp; Tiket Saya</text>
+            <line x1="505" y1="55" x2="535" y2="55" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="535,50 545,55 535,60" fill="#64748b"/>
+            <rect x="545" y="26" width="80" height="58" rx="12" fill="#e11d48"/>
+            <text x="585" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">403</text>
+            <text x="585" y="68" font-size="9" fill="#ffe4e6" text-anchor="middle">Ditolak</text>
           </svg>
         `,
         steps: [
-          { title: '1. Register dengan Password Hashing', detail: 'Hash password menggunakan bcryptjs sebelum disimpan ke tabel users.' },
-          { title: '2. Login (Access Token + Refresh Token)', detail: 'Terbitkan Access Token (expiry pendek 15m) dan Refresh Token (expiry 7d) yang bisa disimpan di HttpOnly Cookie.' },
-          { title: '3. Logout & Revocation', detail: 'Sediakan endpoint POST /api/auth/logout untuk mencabut Refresh Token di database/blacklist.' },
-          { title: '4. Otorisasi Lintas-User (403)', detail: 'Pastikan user A tidak dapat membaca, mengedit, atau menghapus proyek/tugas milik user B.' }
+          { title: '1. Register & Login (bcrypt + JWT)', detail: 'Simpan password hash dengan bcryptjs. Login menerbitkan Access Token (15m) + Refresh Token (7d) yang berisi { userId, role }.' },
+          { title: '2. Logout & Revocation', detail: 'Sediakan POST /api/auth/logout untuk mencabut Refresh Token sehingga sesi benar-benar berakhir.' },
+          { title: '3. Middleware requireRole(...roles)', detail: 'Pasang requireRole("scanner", "organizer") pada endpoint check-in dan requireRole("organizer") pada pembuatan/penghapusan acara.' },
+          { title: '4. Uji Akses Lintas-Role & Lintas-User', detail: 'Pastikan participant yang mencoba memanggil check-in atau menghapus acara langsung ditolak dengan 403 Forbidden.' }
         ],
-        milestone: 'Auth flow lengkap (register, login, refresh, logout) + uji akses lintas-user (403).',
+        milestone: 'Auth flow lengkap + RBAC (organizer/scanner/participant) lolos uji 401 dan 403.',
         tasks: [
-          { id: 'f4-t1', text: 'POST /api/auth/register menyimpan password hash bcrypt.' },
-          { id: 'f4-t2', text: 'Login mengembalikan Access Token berumur pendek + Refresh Token.' },
-          { id: 'f4-t3', text: 'Endpoint logout mencabut token dan cookie diset HttpOnly.' },
-          { id: 'f4-t4', text: 'Uji akses lintas-user mengembalikan 403 Forbidden.' }
+          { id: 'f4-t1', text: 'Register menyimpan password hash bcrypt dan role default participant.' },
+          { id: 'f4-t2', text: 'Login mengembalikan Access Token + Refresh Token (HttpOnly).' },
+          { id: 'f4-t3', text: 'Middleware requireRole membatasi akses scanner vs organizer.' },
+          { id: 'f4-t4', text: 'Uji akses lintas-role & lintas-user mengembalikan 403 Forbidden.' }
         ]
       },
       {
         id: 'fase5',
         badge: 'FASE 5 • MINGGU 9–10',
-        title: 'Konkurensi, Caching, Testing & CI/CD Deploy',
-        desc: 'Menyelesaikan API hingga production-ready lengkap dengan dokumentasi OpenAPI dan pipeline otomatis.',
+        title: 'Idempotency Key, Stress Test Kuota & Deploy',
+        desc: 'Menjadikan sistem siap dipakai sungguhan di lapangan dengan perlindungan retry, logging, CI/CD, dan dokumentasi API.',
         gradient: 'from-rose-700 via-pink-600 to-orange-600',
-        transition: 'Dari localhost ke URL publik HTTPS dengan migrasi SQL otomatis, /health check, dan CI/CD.',
-        csTheory: '<b>OS &amp; Sistem Terdistribusi:</b> Node.js berjalan pada <b>Event Loop</b> single-threaded (non-blocking I/O). Hindari tugas <b>CPU-bound</b> di thread utama atau delegasikan ke <code>worker_threads</code>. Pahami pula trade-off <b>konsistensi vs latensi</b> saat menambah cache (Redis), serta peran <b>Nginx reverse proxy</b>.',
+        transition: 'Dari localhost ke URL publik HTTPS yang tahan request paralel saat war tiket dibuka.',
+        csTheory: '<b>OS &amp; Sistem Terdistribusi:</b> Pahami <b>Idempotency-Key</b> header agar retry akibat jaringan putus tidak memotong kuota dua kali. Pelajari pula Event Loop Node.js, trade-off cache Redis untuk daftar acara publik, dan peran Nginx reverse proxy.',
         diagram: `
           <svg viewBox="0 0 640 110" class="w-full max-w-2xl h-auto mx-auto">
             <rect x="15" y="26" width="130" height="58" rx="12" fill="#e11d48"/>
-            <text x="80" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Security</text>
-            <text x="80" y="68" font-size="9" fill="#ffe4e6" text-anchor="middle">CORS, Helmet, Limit</text>
+            <text x="80" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Idempotency</text>
+            <text x="80" y="68" font-size="9" fill="#ffe4e6" text-anchor="middle">Cegah Double Book</text>
             <line x1="145" y1="55" x2="180" y2="55" stroke="#64748b" stroke-width="2.5"/>
             <polygon points="180,50 190,55 180,60" fill="#64748b"/>
             <rect x="190" y="26" width="130" height="58" rx="12" fill="#f97316"/>
@@ -543,8 +554,8 @@
             <line x1="320" y1="55" x2="355" y2="55" stroke="#64748b" stroke-width="2.5"/>
             <polygon points="355,50 365,55 355,60" fill="#64748b"/>
             <rect x="365" y="26" width="120" height="58" rx="12" fill="#0d9488"/>
-            <text x="425" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">CI/CD Test</text>
-            <text x="425" y="68" font-size="9" fill="#ccfbf1" text-anchor="middle">GitHub Actions</text>
+            <text x="425" y="51" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Race Test</text>
+            <text x="425" y="68" font-size="9" fill="#ccfbf1" text-anchor="middle">Promise.all(5)</text>
             <line x1="485" y1="55" x2="515" y2="55" stroke="#64748b" stroke-width="2.5"/>
             <polygon points="515,50 525,55 515,60" fill="#64748b"/>
             <rect x="525" y="26" width="100" height="58" rx="12" fill="#2563eb"/>
@@ -553,22 +564,22 @@
           </svg>
         `,
         steps: [
-          { title: '1. CORS, Helmet, Rate Limit & /health', detail: 'Aktifkan Helmet security headers, batasi origin CORS, pasang express-rate-limit di endpoint login, dan buat GET /health yang mengecek koneksi DB.' },
-          { title: '2. Structured Logging (Pino/Winston)', detail: 'Catat setiap request dalam format JSON terstruktur beserta requestId, statusCode, dan durasi ms.' },
-          { title: '3. Vitest + Supertest & GitHub Actions', detail: 'Tulis integration test di folder tests/, lalu buat workflow GitHub Actions untuk menjalankan lint, build, dan test otomatis pada setiap push.' },
-          { title: '4. Migration SQL & Dokumentasi OpenAPI', detail: 'Jalankan migrasi bernomor (001_init.sql, 002_indexes.sql) di database produksi, deploy ke Render/Railway/VPS, dan publikasikan dokumentasi OpenAPI/Swagger.' }
+          { title: '1. Middleware Idempotency-Key & Security', detail: 'Aktifkan Helmet, CORS, rate limiter pada login/booking, GET /health, dan cek header Idempotency-Key pada POST /api/bookings.' },
+          { title: '2. Structured Logging (Pino/Winston)', detail: 'Catat setiap pemesanan dan scan check-in dalam format JSON berisi requestId, userId, statusCode, dan durasi ms.' },
+          { title: '3. Integration Test Konkurensi (Vitest + Supertest)', detail: 'Tembakkan 5 request POST /api/bookings secara paralel (Promise.all) saat sisa kuota = 1; pastikan tepat 1 berhasil (201) dan 4 ditolak (409).' },
+          { title: '4. CI/CD GitHub Actions, Deploy & OpenAPI', detail: 'Jalankan lint + build + test otomatis di GitHub Actions, jalankan migrasi SQL di DB produksi, deploy ke URL publik, dan publikasikan Swagger UI.' }
         ],
-        milestone: 'CI/CD dasar (GitHub Actions lint + test) + URL publik + dokumentasi OpenAPI/Swagger.',
+        milestone: 'Test race condition kuota lulus + CI/CD GitHub Actions hijau + URL publik & dokumentasi OpenAPI siap.',
         tasks: [
-          { id: 'f5-t1', text: 'CORS, Helmet, rate limit, dan GET /health aktif.' },
+          { id: 'f5-t1', text: 'Idempotency-Key, CORS, Helmet, rate limit, dan /health aktif.' },
           { id: 'f5-t2', text: 'Structured logging (Pino/Winston) berjalan.' },
-          { id: 'f5-t3', text: 'GitHub Actions menjalankan lint, build, dan Vitest/Supertest.' },
+          { id: 'f5-t3', text: 'Test paralel 5 request sisa 1 kuota: tepat 1 sukses (201), 4 gagal (409).' },
           { id: 'f5-t4', text: 'Deploy URL publik & dokumentasi OpenAPI/Swagger siap.' }
         ]
       }
     ];
 
-    const STORAGE_KEY = 'taskflow_backend_roadmap_v3';
+    const STORAGE_KEY = 'ticketing_backend_roadmap_v1';
     const THEME_KEY = 'taskflow_theme_v3';
 
     let appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checked":{},"evidence":{}}');
@@ -592,12 +603,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
     }
 
-    function openResetModal() {
-      document.getElementById('reset-modal').classList.remove('hidden');
-    }
-    function closeResetModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
-    }
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
     function confirmResetProgress() {
       appState = { checked: {}, evidence: {} };
       saveState();
@@ -610,14 +617,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'belajar-backend-progress.json';
+      a.download = 'ticketing-backend-progress.json';
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function triggerImportJSON() {
-      document.getElementById('import-json-input').click();
-    }
+    function triggerImportJSON() { document.getElementById('import-json-input').click(); }
 
     function handleImportJSON(event) {
       const file = event.target.files[0];
@@ -627,10 +632,7 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (parsed && typeof parsed === 'object') {
-            appState = {
-              checked: parsed.checked || {},
-              evidence: parsed.evidence || {}
-            };
+            appState = { checked: parsed.checked || {}, evidence: parsed.evidence || {} };
             saveState();
             renderPhases();
           }
@@ -691,7 +693,7 @@
                       <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="mt-0.5 w-4 h-4 accent-blue-600 rounded" />
                       <span id="lbl-${t.id}" class="text-sm text-slate-700 dark:text-slate-200 ${isDone ? 'task-done' : ''}">${t.text}</span>
                     </label>
-                    <input type="text" value="${ev.replace(/"/g, '&quot;')}" oninput="updateEvidence('${t.id}', this.value)" placeholder="Catatan bukti uji (misal: Screenshot 401 di Bruno, Commit hash, Output EXPLAIN)..." class="w-full px-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500" />
+                    <input type="text" value="${ev.replace(/"/g, '&quot;')}" oninput="updateEvidence('${t.id}', this.value)" placeholder="Catatan bukti uji (misal: Screenshot 409 di Bruno, Commit hash, Output EXPLAIN)..." class="w-full px-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500" />
                   </div>
                 `;
               }).join('')}
@@ -765,9 +767,7 @@
       document.getElementById('sidebar-backdrop').classList.toggle('hidden');
     }
 
-    function toggleFocusMode() {
-      document.getElementById('sidebar').classList.toggle('lg:hidden');
-    }
+    function toggleFocusMode() { document.getElementById('sidebar').classList.toggle('lg:hidden'); }
 
     function handleSearch(q) {
       const box = document.getElementById('search-results-box');
@@ -798,9 +798,7 @@
       box.classList.remove('hidden');
     }
 
-    function closeSearch() {
-      document.getElementById('search-results-box').classList.add('hidden');
-    }
+    function closeSearch() { document.getElementById('search-results-box').classList.add('hidden'); }
 
     document.addEventListener('click', function (e) {
       const box = document.getElementById('search-results-box');
@@ -811,10 +809,7 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeSearch();
-        closeResetModal();
-      }
+      if (e.key === 'Escape') { closeSearch(); closeResetModal(); }
     });
 
     function calcPagination() {
@@ -827,20 +822,21 @@
       const warn = document.getElementById('sim-warning');
       if (offset >= 500) {
         warn.classList.remove('hidden');
-        warn.textContent = `Peringatan: OFFSET ${offset} cukup tinggi. Di PostgreSQL, database tetap membaca lalu membuang ${offset} baris pertama. Gunakan Keyset/Cursor pagination untuk tabel besar.`;
+        warn.textContent = `Peringatan: OFFSET ${offset} cukup tinggi. Di PostgreSQL, database tetap membaca lalu membuang ${offset} baris pertama. Gunakan Keyset/Cursor pagination untuk daftar ribuan peserta.`;
       } else {
         warn.classList.add('hidden');
       }
 
       document.getElementById('sim-output').textContent =
-`-- 1. OFFSET Pagination (mudah, tapi melambat di halaman dalam):
-SELECT * FROM tasks
+`-- 1. OFFSET Pagination (melambat saat halaman dalam):
+SELECT id, guest_name, status, created_at FROM bookings
+WHERE tier_id = $1
 ORDER BY created_at DESC
 LIMIT ${limit} OFFSET ${offset};
 
 -- 2. Keyset / Cursor Pagination (stabil & cepat dengan index):
-SELECT * FROM tasks
-WHERE created_at < $cursor
+SELECT id, guest_name, status, created_at FROM bookings
+WHERE tier_id = $1 AND created_at < $cursor
 ORDER BY created_at DESC
 LIMIT ${limit};
 
@@ -848,12 +844,13 @@ LIMIT ${limit};
     }
 
     const httpCases = {
-      200: { desc: 'Permintaan berhasil (GET, PATCH, atau DELETE).', body: { data: { id: 'tsk_01', title: 'Belajar SQL' }, requestId: 'req_a1b2c3' } },
-      201: { desc: 'Resource baru berhasil dibuat (POST).', body: { data: { id: 'tsk_02', status: 'todo' }, requestId: 'req_d4e5f6' } },
-      400: { desc: 'Input client tidak lolos validasi Zod.', body: { error: { code: 'VALIDATION_ERROR', message: 'Input tidak valid', details: [{ field: 'title', issue: 'Minimal 3 karakter' }], requestId: 'req_g7h8i9' } } },
+      200: { desc: 'Permintaan berhasil (GET acara/tiket, check-in sukses).', body: { data: { bookingId: 'bkg_01', status: 'CHECKED_IN', checkedInAt: '2026-12-26T10:15:00Z' }, requestId: 'req_a1b2c3' } },
+      201: { desc: 'Pemesanan tiket atau pembuatan acara baru berhasil (POST).', body: { data: { bookingId: 'bkg_02', tierId: 'tier_vip', status: 'CONFIRMED' }, requestId: 'req_d4e5f6' } },
+      400: { desc: 'Input client tidak lolos validasi Zod.', body: { error: { code: 'VALIDATION_ERROR', message: 'Input tidak valid', details: [{ field: 'quotaTotal', issue: 'Harus lebih dari 0' }], requestId: 'req_g7h8i9' } } },
       401: { desc: 'Token JWT tidak ada, salah, atau kedaluwarsa.', body: { error: { code: 'UNAUTHORIZED', message: 'Silakan login kembali', details: [], requestId: 'req_j1k2l3' } } },
-      403: { desc: 'Token valid, tetapi tidak punya izin akses resource.', body: { error: { code: 'FORBIDDEN', message: 'Akses lintas-user ditolak', details: [], requestId: 'req_m4n5o6' } } },
-      404: { desc: 'Data atau endpoint tidak ditemukan.', body: { error: { code: 'NOT_FOUND', message: 'Task tidak ditemukan', details: [], requestId: 'req_p7q8r9' } } },
+      403: { desc: 'Role tidak diizinkan (misal participant mencoba scan check-in).', body: { error: { code: 'FORBIDDEN', message: 'Hanya scanner/organizer yang boleh check-in', details: [], requestId: 'req_m4n5o6' } } },
+      404: { desc: 'Acara, tier, atau kode tiket QR tidak ditemukan.', body: { error: { code: 'NOT_FOUND', message: 'Tiket tidak ditemukan', details: [], requestId: 'req_p7q8r9' } } },
+      409: { desc: 'Konflik state: kuota habis atau tiket QR sudah dipakai masuk.', body: { error: { code: 'ALREADY_CHECKED_IN', message: 'Tiket sudah digunakan sebelumnya', details: [], requestId: 'req_q1w2e3' } } },
       500: { desc: 'Error tak terduga di sisi server.', body: { error: { code: 'INTERNAL_ERROR', message: 'Terjadi kesalahan pada server', details: [], requestId: 'req_s1t2u3' } } }
     };
 
@@ -873,7 +870,7 @@ LIMIT ${limit};
       renderThemeIcon();
       renderPhases();
       calcPagination();
-      showHttpCase(400);
+      showHttpCase(409);
     };
   </script>
 </body>
